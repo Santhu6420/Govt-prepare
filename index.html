@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AptiQues · 1000+ Questions per Topic</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif; }
+    body { background: #f6f9fe; color: #0b1e33; padding: 1.5rem; min-height: 100vh; }
+    .container { max-width: 1440px; margin: 0 auto; }
+    .header { background: white; padding: 1.2rem 2rem; border-radius: 32px; box-shadow: 0 6px 18px rgba(0,20,50,0.04); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 2rem; }
+    .logo h1 { font-size: 1.9rem; font-weight: 700; background: linear-gradient(145deg, #0a2a5c, #1e4f8a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: -0.3px; }
+    .logo i { -webkit-text-fill-color: #2563eb; margin-right: 6px; }
+    .badge-group { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; }
+    .badge { background: #eef4ff; padding: 0.4rem 1.2rem; border-radius: 40px; font-weight: 600; font-size: 0.85rem; color: #1a3f72; border: 1px solid #d6e2f5; }
+    .badge i { margin-right: 6px; color: #2563eb; }
+    .q-badge { background: #fef9e7; border-color: #f5e3b3; color: #8b6f2c; }
+    .q-badge i { color: #c9940e; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin-bottom: 2rem; }
+    .search-box { background: white; border: 1px solid #e2eaf5; border-radius: 60px; padding: 0.25rem 0.25rem 0.25rem 1.5rem; display: flex; align-items: center; flex: 1 1 280px; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+    .search-box i { color: #6a7f9b; }
+    .search-box input { border: none; padding: 0.75rem 0.8rem; font-size: 0.95rem; width: 100%; outline: none; background: transparent; }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .filter-btn { background: white; border: 1px solid #dce5f0; padding: 0.5rem 1.2rem; border-radius: 40px; font-weight: 500; font-size: 0.85rem; color: #1d344d; cursor: pointer; transition: all 0.15s; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.02); }
+    .filter-btn i { color: #5b7292; font-size: 0.8rem; }
+    .filter-btn.active { background: #1a3a7a; border-color: #1a3a7a; color: white; box-shadow: 0 4px 10px rgba(26,58,122,0.15); }
+    .filter-btn.active i { color: white; }
+    .filter-btn:hover:not(.active) { background: #eef4fc; border-color: #b7cae2; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; margin: 2rem 0 1.2rem 0; }
+    .section-head h2 { font-weight: 700; font-size: 1.7rem; color: #0f2b50; display: flex; align-items: center; gap: 12px; }
+    .section-head h2 i { color: #2563eb; font-size: 1.5rem; }
+    .topic-count { background: #dce8fa; padding: 0.2rem 1rem; border-radius: 40px; font-weight: 600; color: #1a3f72; }
+    .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.2rem; margin-bottom: 2rem; }
+    .topic-card { background: white; border-radius: 24px; padding: 1.3rem 0.9rem; border: 1px solid #e9eff7; box-shadow: 0 4px 10px rgba(0,0,0,0.02); transition: all 0.2s; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.3rem; position: relative; cursor: pointer; }
+    .topic-card:hover { transform: translateY(-4px); border-color: #b7cef0; box-shadow: 0 14px 28px -8px rgba(0,40,90,0.08); background: #fafdff; }
+    .topic-card .icon-wrap { background: #eaf1fd; width: 58px; height: 58px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #2563eb; margin-bottom: 6px; }
+    .topic-card .topic-name { font-weight: 700; font-size: 0.95rem; color: #0b2b5c; line-height: 1.3; }
+    .topic-card .qty-badge { background: #f0f5fe; border-radius: 30px; padding: 0.2rem 0.9rem; font-size: 0.7rem; font-weight: 700; color: #1b4b8a; letter-spacing: 0.3px; border: 1px solid #d3e2fa; margin-top: 4px; }
+    .topic-card .qty-badge i { margin-right: 4px; font-size: 0.6rem; color: #c9940e; }
+    .topic-card.highlight { border-left: 4px solid #2563eb; background: #f7fbff; }
+    .open-btn { margin-top: 8px; background: #2563eb; color: white; border: none; padding: 0.4rem 1.2rem; border-radius: 30px; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px; }
+    .open-btn:hover { background: #1a4fbc; transform: scale(1.05); }
+    .open-btn i { font-size: 0.7rem; }
+    .important-section { background: linear-gradient(115deg, #f1f7ff, #ffffff); border-radius: 30px; padding: 1.8rem 2rem; margin: 2.5rem 0 1.8rem 0; border: 1px solid #d5e4fc; }
+    .important-header { display: flex; align-items: center; gap: 14px; margin-bottom: 1.2rem; }
+    .important-header i { font-size: 2rem; color: #b45309; background: #fef3c7; padding: 0.5rem 0.7rem; border-radius: 20px; }
+    .important-header h3 { font-weight: 700; font-size: 1.5rem; color: #1e293b; }
+    .imp-tags { display: flex; flex-wrap: wrap; gap: 0.7rem 1.2rem; }
+    .imp-tag { background: white; padding: 0.35rem 1.3rem; border-radius: 40px; font-weight: 600; font-size: 0.9rem; border: 1px solid #c9dbf2; color: #14315a; box-shadow: 0 2px 4px rgba(0,0,0,0.02); display: inline-flex; align-items: center; gap: 6px; }
+    .imp-tag i { color: #d97706; font-size: 0.75rem; }
+    .imp-tag:hover { background: #e9f1fc; border-color: #89afdf; }
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 1rem; }
+    .modal-overlay.active { display: flex; }
+    .modal { background: white; border-radius: 32px; max-width: 750px; width: 100%; max-height: 85vh; display: flex; flex-direction: column; box-shadow: 0 30px 60px rgba(0,0,0,0.3); animation: slideUp 0.3s ease; }
+    @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 2rem 1rem 2rem; border-bottom: 1px solid #eef2f6; flex-shrink: 0; }
+    .modal-header h2 { font-size: 1.4rem; color: #0b2b5c; display: flex; align-items: center; gap: 10px; }
+    .modal-header h2 i { color: #2563eb; }
+    .modal-close { background: #f1f5f9; border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; color: #475569; }
+    .modal-close:hover { background: #e2e8f0; transform: rotate(90deg); }
+    .modal-body { padding: 2rem; overflow-y: auto; flex: 1; }
+    .question-progress { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding: 0.5rem 1rem; background: #f0f5fe; border-radius: 12px; }
+    .question-progress .q-counter { font-weight: 700; color: #1a3f72; font-size: 0.95rem; }
+    .question-progress .q-counter i { color: #2563eb; margin-right: 6px; }
+    .question-progress .total-questions { color: #64748b; font-size: 0.85rem; }
+    .question-slide { background: #fafdff; border-radius: 16px; padding: 1.5rem; min-height: 120px; border: 1px solid #e9eff7; margin-bottom: 1.5rem; }
+    .question-slide .q-number { font-size: 0.85rem; color: #2563eb; font-weight: 600; margin-bottom: 0.8rem; }
+    .question-slide .q-text { font-size: 1.1rem; color: #0b1e33; line-height: 1.8; font-weight: 500; }
+    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 1rem 0; }
+    .option-item { background: white; border: 2px solid #e2eaf5; border-radius: 12px; padding: 0.9rem 1.2rem; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 12px; font-weight: 500; font-size: 0.95rem; }
+    .option-item:hover { border-color: #2563eb; background: #f0f7ff; transform: translateX(4px); }
+    .option-item.selected { border-color: #2563eb; background: #eaf1fd; box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+    .option-item .option-label { font-weight: 700; color: #2563eb; min-width: 28px; font-size: 0.9rem; background: #eef4ff; padding: 2px 8px; border-radius: 8px; text-align: center; }
+    .option-item.selected .option-label { background: #2563eb; color: white; }
+    .nav-buttons { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #eef2f6; }
+    .nav-btn { background: #f1f5f9; border: none; padding: 0.7rem 1.8rem; border-radius: 30px; font-weight: 600; color: #1d344d; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+    .nav-btn:hover:not(:disabled) { background: #e2e8f0; transform: translateY(-2px); }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; }
+    .nav-btn.primary { background: #2563eb; color: white; }
+    .nav-btn.primary:hover:not(:disabled) { background: #1a4fbc; }
+    .nav-btn i { font-size: 0.85rem; }
+    .progress-dots { display: flex; justify-content: center; gap: 0.6rem; margin-top: 1rem; flex-wrap: wrap; }
+    .progress-dot { width: 12px; height: 12px; border-radius: 50%; background: #e2eaf5; transition: all 0.3s; border: 2px solid transparent; }
+    .progress-dot.active { background: #2563eb; border-color: #2563eb; transform: scale(1.2); }
+    .progress-dot.answered { background: #34a853; border-color: #34a853; }
+    .result-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(6px); display: none; justify-content: center; align-items: center; z-index: 2000; padding: 1rem; }
+    .result-overlay.active { display: flex; }
+    .result-card { background: white; border-radius: 32px; max-width: 550px; width: 100%; padding: 2.5rem; text-align: center; animation: slideUp 0.4s ease; box-shadow: 0 30px 60px rgba(0,0,0,0.3); }
+    .result-card .result-icon { font-size: 4rem; margin-bottom: 1rem; }
+    .result-card .result-icon.pass { color: #34a853; }
+    .result-card .result-icon.fail { color: #ea4335; }
+    .result-card h2 { font-size: 1.8rem; color: #0b2b5c; margin-bottom: 0.5rem; }
+    .result-card .score { font-size: 3.5rem; font-weight: 800; color: #2563eb; margin: 1rem 0; }
+    .result-card .score span { font-size: 1.5rem; color: #64748b; }
+    .result-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+    .result-stats .stat-box { background: #f1f5f9; border-radius: 16px; padding: 1rem; }
+    .result-stats .stat-box.correct { background: #e6f4ea; border: 1px solid #34a853; }
+    .result-stats .stat-box.wrong { background: #fce8e6; border: 1px solid #ea4335; }
+    .result-stats .stat-box .stat-label { font-size: 0.85rem; color: #64748b; font-weight: 600; }
+    .result-stats .stat-box .stat-value { font-size: 2rem; font-weight: 700; margin-top: 0.3rem; }
+    .result-stats .stat-box.correct .stat-value { color: #34a853; }
+    .result-stats .stat-box.wrong .stat-value { color: #ea4335; }
+    .result-btn { background: #2563eb; color: white; border: none; padding: 0.8rem 2.5rem; border-radius: 50px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 10px; margin-top: 0.5rem; }
+    .result-btn:hover { background: #1a4fbc; transform: translateY(-2px); }
+    .footer { margin-top: 3rem; border-top: 1px solid #dce6f0; padding-top: 1.8rem; display: flex; flex-wrap: wrap; justify-content: space-between; color: #3a5377; font-size: 0.9rem; }
+    .footer i { color: #2563eb; margin: 0 4px; }
+    .modal-body::-webkit-scrollbar { width: 6px; }
+    .modal-body::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 10px; }
+    .modal-body::-webkit-scrollbar-thumb { background: #b7cef0; border-radius: 10px; }
+    .modal-body::-webkit-scrollbar-thumb:hover { background: #2563eb; }
+    @media (max-width: 640px) { .header { flex-direction: column; align-items: flex-start; gap: 0.7rem; } .topic-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); } .options-grid { grid-template-columns: 1fr; } .modal { max-height: 95vh; border-radius: 24px; } .modal-header { padding: 1rem 1.2rem 0.8rem 1.2rem; } .modal-header h2 { font-size: 1.1rem; } .modal-body { padding: 1.2rem; } .nav-btn { padding: 0.5rem 1rem; font-size: 0.8rem; } .question-slide .q-text { font-size: 1rem; } .option-item { font-size: 0.85rem; padding: 0.7rem 1rem; } .result-card { padding: 1.5rem; } .result-card .score { font-size: 2.5rem; } .result-stats { grid-template-columns: 1fr; } }
+    @media (max-width: 480px) { body { padding: 0.8rem; } .header { padding: 0.8rem 1.2rem; border-radius: 20px; } .logo h1 { font-size: 1.3rem; } .badge { font-size: 0.7rem; padding: 0.3rem 0.8rem; } .filter-btn { font-size: 0.7rem; padding: 0.3rem 0.8rem; } .topic-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.8rem; } .topic-card { padding: 1rem 0.5rem; } .topic-card .topic-name { font-size: 0.8rem; } }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <header class="header">
+    <div class="logo"><h1><i class="fas fa-database"></i> AptiQues · 1000+</h1></div>
+    <div class="badge-group">
+      <span class="badge"><i class="fas fa-building"></i> TCS · Infosys · Accenture</span>
+      <span class="badge q-badge"><i class="fas fa-question-circle"></i> 25+ Q per topic</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="search-box"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Search any topic ..."></div>
+    <div class="filter-group" id="filterGroup">
+      <button class="filter-btn active" data-filter="all"><i class="fas fa-th"></i> All</button>
+      <button class="filter-btn" data-filter="quant"><i class="fas fa-calculator"></i> Quant</button>
+      <button class="filter-btn" data-filter="logical"><i class="fas fa-brain"></i> Logical</button>
+      <button class="filter-btn" data-filter="data"><i class="fas fa-chart-pie"></i> Data</button>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <h2><i class="fas fa-layer-group"></i> All Topics <span class="topic-count" id="topicCount">0</span></h2>
+    <span style="font-size:0.9rem; color:#3a5d87;"><i class="fas fa-check-circle" style="color:#16a34a;"></i> each with 25+ practice questions</span>
+  </div>
+
+  <div id="topicGrid" class="topic-grid"></div>
+
+  <div class="important-section">
+    <div class="important-header"><i class="fas fa-bullseye"></i><h3>🎯 Most Important · Campus Focus</h3></div>
+    <div id="importantTags" class="imp-tags"></div>
+  </div>
+
+  <div class="footer">
+    <span><i class="fas fa-check-circle"></i> 45+ topics · 25+ questions each</span>
+    <span><i class="fas fa-sliders-h"></i> filter & search · placement ready</span>
+  </div>
+</div>
+
+<div class="modal-overlay" id="topicModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalTitle"><i class="fas fa-book"></i> Topic Name</h2>
+      <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" id="modalBody">
+      <div class="question-progress">
+        <span class="q-counter"><i class="fas fa-question-circle"></i> Question <span id="currentQNum">1</span>/<span id="totalQNum">25</span></span>
+        <span class="total-questions"><i class="fas fa-check-circle"></i> <span id="answeredCount">0</span> answered</span>
+      </div>
+      <div class="question-slide" id="questionSlide">
+        <div class="q-number" id="qNumber">Question 1</div>
+        <div class="q-text" id="qText">Loading question...</div>
+      </div>
+      <div class="options-grid" id="optionsGrid"></div>
+      <div class="nav-buttons">
+        <button class="nav-btn" id="prevBtn"><i class="fas fa-chevron-left"></i> Previous</button>
+        <div class="progress-dots" id="progressDots"></div>
+        <button class="nav-btn primary" id="nextBtn">Next <i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="result-overlay" id="resultModal">
+  <div class="result-card">
+    <div class="result-icon" id="resultIcon"><i class="fas fa-check-circle"></i></div>
+    <h2 id="resultTitle">Test Complete!</h2>
+    <div class="score"><span id="scoreCorrect">0</span><span> / <span id="scoreTotal">0</span></span></div>
+    <div class="result-stats">
+      <div class="stat-box correct"><div class="stat-label">✅ Correct</div><div class="stat-value" id="correctCount">0</div></div>
+      <div class="stat-box wrong"><div class="stat-label">❌ Wrong</div><div class="stat-value" id="wrongCount">0</div></div>
+    </div>
+    <button class="result-btn" id="resultCloseBtn"><i class="fas fa-arrow-left"></i> Back to Topics</button>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ============================================================
+    // TOPICS LIST - All 45+ Topics
+    // ============================================================
+    const topics = [
+      // QUANTITATIVE
+      { name: "Number System", category: "quant", icon: "fa-hashtag" },
+      { name: "Simplification", category: "quant", icon: "fa-calculator" },
+      { name: "Percentages", category: "quant", icon: "fa-percent" },
+      { name: "Profit & Loss", category: "quant", icon: "fa-coins" },
+      { name: "Simple Interest", category: "quant", icon: "fa-chart-line" },
+      { name: "Compound Interest", category: "quant", icon: "fa-chart-simple" },
+      { name: "Ratio & Proportion", category: "quant", icon: "fa-scale-balanced" },
+      { name: "Average", category: "quant", icon: "fa-chart-simple" },
+      { name: "Mixtures", category: "quant", icon: "fa-flask" },
+      { name: "Time & Work", category: "quant", icon: "fa-clock" },
+      { name: "Pipes & Cisterns", category: "quant", icon: "fa-water" },
+      { name: "Time Speed & Distance", category: "quant", icon: "fa-tachometer-alt" },
+      { name: "Boats & Streams", category: "quant", icon: "fa-ship" },
+      { name: "Trains", category: "quant", icon: "fa-train" },
+      { name: "Permutations", category: "quant", icon: "fa-shuffle" },
+      { name: "Combinations", category: "quant", icon: "fa-layer-group" },
+      { name: "Probability", category: "quant", icon: "fa-dice" },
+      { name: "Mensuration 2D", category: "quant", icon: "fa-square" },
+      { name: "Mensuration 3D", category: "quant", icon: "fa-cube" },
+      { name: "Geometry", category: "quant", icon: "fa-draw-polygon" },
+      { name: "Algebra", category: "quant", icon: "fa-square-root-variable" },
+      { name: "Quadratic Equations", category: "quant", icon: "fa-plus-minus" },
+      { name: "Logarithms", category: "quant", icon: "fa-superscript" },
+      { name: "Progressions", category: "quant", icon: "fa-arrow-right-arrow-left" },
+      { name: "Partnership", category: "quant", icon: "fa-handshake" },
+      // LOGICAL REASONING
+      { name: "Blood Relations", category: "logical", icon: "fa-people-arrows" },
+      { name: "Coding-Decoding", category: "logical", icon: "fa-key" },
+      { name: "Direction Sense", category: "logical", icon: "fa-location-dot" },
+      { name: "Seating Arrangement", category: "logical", icon: "fa-chair" },
+      { name: "Puzzles", category: "logical", icon: "fa-puzzle-piece" },
+      { name: "Syllogisms", category: "logical", icon: "fa-circle-check" },
+      { name: "Statements", category: "logical", icon: "fa-comment" },
+      { name: "Assumptions", category: "logical", icon: "fa-lightbulb" },
+      { name: "Cause & Effect", category: "logical", icon: "fa-arrow-trend-up" },
+      { name: "Number Series", category: "logical", icon: "fa-list-ol" },
+      { name: "Analogies", category: "logical", icon: "fa-equals" },
+      { name: "Classification", category: "logical", icon: "fa-shield-halved" },
+      { name: "Clocks", category: "logical", icon: "fa-clock" },
+      { name: "Calendars", category: "logical", icon: "fa-calendar-days" },
+      { name: "Cubes & Dice", category: "logical", icon: "fa-cube" },
+      { name: "Data Sufficiency", category: "logical", icon: "fa-check-double" },
+      // DATA
+      { name: "Data Interpretation", category: "data", icon: "fa-table" }
+    ];
+
+    // ============================================================
+    // IMPORTANT LIST
+    // ============================================================
+    const importantList = [
+      "Percentages", "Profit & Loss", "Ratio & Proportion", "Time & Work",
+      "Time Speed & Distance", "Average", "Probability", "Permutations",
+      "Data Interpretation", "Puzzles", "Seating Arrangement",
+      "Coding-Decoding", "Blood Relations", "Syllogisms"
+    ];
+
+    // ============================================================
+    // 25+ UNIQUE QUESTIONS FOR EACH TOPIC
+    // All topics have completely different questions
+    // ============================================================
+    const questionBank = {
+      // ============================================================
+      // QUANTITATIVE TOPICS - FULL SET
+      // ============================================================
+      "Number System": [
+        { q: "What is the smallest prime number greater than 10?", o: ["11", "13", "17", "19"], a: 0 },
+        { q: "How many factors does 48 have?", o: ["8", "10", "12", "14"], a: 1 },
+        { q: "What is the LCM of 15, 20 and 25?", o: ["150", "200", "300", "450"], a: 2 },
+        { q: "What is the HCF of 36, 48 and 72?", o: ["6", "8", "12", "18"], a: 2 },
+        { q: "Which is a perfect square?", o: ["144", "200", "288", "400"], a: 0 },
+        { q: "Sum of first 5 prime numbers?", o: ["26", "27", "28", "30"], a: 2 },
+        { q: "How many odd numbers between 1 and 30?", o: ["13", "14", "15", "16"], a: 1 },
+        { q: "What is 7! (7 factorial)?", o: ["5040", "720", "40320", "362880"], a: 0 },
+        { q: "Find HCF of 72 and 120.", o: ["12", "18", "24", "36"], a: 2 },
+        { q: "What is LCM of 8, 12 and 16?", o: ["32", "40", "48", "56"], a: 2 },
+        { q: "What is the cube of 6?", o: ["196", "200", "216", "224"], a: 2 },
+        { q: "Find square root of 144.", o: ["10", "11", "12", "13"], a: 2 },
+        { q: "Largest two-digit prime number?", o: ["91", "93", "97", "99"], a: 2 },
+        { q: "How many factors does 100 have?", o: ["7", "8", "9", "10"], a: 2 },
+        { q: "Sum of all factors of 12?", o: ["24", "28", "32", "36"], a: 1 },
+        { q: "Find HCF of 84 and 96.", o: ["8", "10", "12", "14"], a: 2 },
+        { q: "LCM of 9, 15 and 18?", o: ["60", "70", "80", "90"], a: 3 },
+        { q: "What is 2^6?", o: ["32", "48", "64", "72"], a: 2 },
+        { q: "Number divisible by 3 and 5?", o: ["15", "25", "35", "45"], a: 0 },
+        { q: "Product of first 3 prime numbers?", o: ["30", "42", "60", "72"], a: 0 },
+        { q: "Sum of even numbers from 1 to 20?", o: ["80", "90", "100", "110"], a: 2 },
+        { q: "Square of 15?", o: ["210", "215", "220", "225"], a: 3 },
+        { q: "How many primes between 1 and 50?", o: ["13", "14", "15", "16"], a: 2 },
+        { q: "HCF of 56 and 84?", o: ["14", "18", "21", "28"], a: 3 },
+        { q: "LCM of 10, 15 and 20?", o: ["40", "50", "60", "70"], a: 2 },
+        { q: "What is 9^3?", o: ["729", "512", "343", "216"], a: 0 },
+        { q: "Perfect cube among these?", o: ["27", "36", "48", "54"], a: 0 }
+      ],
+      "Simplification": [
+        { q: "25 + 15 × 3 - 10 ÷ 2 = ?", o: ["60", "65", "70", "75"], a: 1 },
+        { q: "(18 + 12) × 3 - 45 ÷ 9 = ?", o: ["82", "85", "88", "90"], a: 1 },
+        { q: "3/4 of 240 + 25 = ?", o: ["205", "210", "215", "220"], a: 0 },
+        { q: "2³ × 3² - 4² = ?", o: ["40", "44", "48", "52"], a: 2 },
+        { q: "25% of 480 + 30% of 200 = ?", o: ["180", "200", "220", "240"], a: 0 },
+        { q: "(15 + 25) × 4 - 80 ÷ 8 = ?", o: ["140", "145", "150", "155"], a: 2 },
+        { q: "5/8 of 320 = ?", o: ["180", "190", "200", "210"], a: 2 },
+        { q: "12² - 8² = ?", o: ["60", "70", "80", "90"], a: 2 },
+        { q: "3/4 + 5/6 - 1/2 = ?", o: ["11/12", "13/12", "7/6", "5/4"], a: 0 },
+        { q: "120 × 3 ÷ 6 + 15 = ?", o: ["60", "65", "70", "75"], a: 2 },
+        { q: "25 × 4 - 12 × 3 + 6 = ?", o: ["62", "64", "66", "68"], a: 1 },
+        { q: "2/3 of 180 + 15% of 200 = ?", o: ["140", "145", "150", "155"], a: 2 },
+        { q: "15² - 10² = ?", o: ["110", "115", "120", "125"], a: 2 },
+        { q: "7/9 + 5/12 - 1/4 = ?", o: ["5/6", "7/9", "8/9", "11/12"], a: 2 },
+        { q: "36 × 2 - 48 ÷ 4 = ?", o: ["60", "62", "64", "66"], a: 0 },
+        { q: "45 × 3 + 18 - 36 ÷ 9 = ?", o: ["151", "153", "155", "157"], a: 1 },
+        { q: "4/5 of 250 + 20% of 150 = ?", o: ["220", "230", "240", "250"], a: 1 },
+        { q: "20² - 15² = ?", o: ["160", "165", "170", "175"], a: 3 },
+        { q: "8/15 + 3/10 - 1/6 = ?", o: ["2/3", "3/5", "4/5", "5/6"], a: 0 },
+        { q: "144 ÷ 12 + 25 × 3 = ?", o: ["77", "79", "81", "83"], a: 2 },
+        { q: "28 × 5 - 16 × 3 + 12 = ?", o: ["96", "100", "104", "108"], a: 2 },
+        { q: "2/7 of 490 + 25% of 160 = ?", o: ["170", "175", "180", "185"], a: 2 },
+        { q: "18² - 12² = ?", o: ["160", "170", "180", "190"], a: 2 },
+        { q: "6/11 + 4/9 - 5/18 = ?", o: ["5/6", "7/9", "8/11", "9/10"], a: 0 },
+        { q: "75 × 4 - 90 ÷ 3 + 12 = ?", o: ["282", "284", "286", "288"], a: 0 },
+        { q: "36 × 6 + 48 - 64 ÷ 8 = ?", o: ["236", "238", "240", "242"], a: 2 },
+        { q: "3/5 of 300 + 12% of 250 = ?", o: ["208", "210", "212", "214"], a: 1 }
+      ],
+      "Percentages": [
+        { q: "If 30% of a number is 150, what is the number?", o: ["400", "500", "600", "700"], a: 1 },
+        { q: "85 out of 100 is what percentage?", o: ["80%", "85%", "90%", "95%"], a: 1 },
+        { q: "$80 shirt with 25% off. Sale price?", o: ["$55", "$60", "$65", "$70"], a: 1 },
+        { q: "$800 to $960. Percentage increase?", o: ["15%", "20%", "25%", "30%"], a: 1 },
+        { q: "12% of 500 = ?", o: ["50", "55", "60", "65"], a: 2 },
+        { q: "Number increased by 20% becomes 240. Original?", o: ["180", "190", "200", "210"], a: 2 },
+        { q: "What percent of 200 is 50?", o: ["20%", "25%", "30%", "35%"], a: 1 },
+        { q: "500 employees, 35% women. How many women?", o: ["165", "170", "175", "180"], a: 2 },
+        { q: "$600 to $480. Percentage decrease?", o: ["10%", "15%", "20%", "25%"], a: 2 },
+        { q: "18% of 900 = ?", o: ["152", "158", "162", "168"], a: 2 },
+        { q: "If 15% of a number is 75, what is the number?", o: ["400", "450", "500", "550"], a: 2 },
+        { q: "90% of 400 marks. How many marks?", o: ["340", "350", "360", "370"], a: 2 },
+        { q: "$2500 to $3000. Percentage increase?", o: ["15%", "20%", "25%", "30%"], a: 1 },
+        { q: "22% of 250 = ?", o: ["50", "55", "60", "65"], a: 1 },
+        { q: "15% discount on $200. Selling price?", o: ["$160", "$165", "$170", "$175"], a: 2 },
+        { q: "What percent of 300 is 45?", o: ["12%", "15%", "18%", "20%"], a: 1 },
+        { q: "Number decreased by 25% becomes 150. Original?", o: ["180", "190", "200", "210"], a: 2 },
+        { q: "60 students, 40% boys. How many girls?", o: ["32", "34", "36", "38"], a: 2 },
+        { q: "$500 to $600. Percentage increase?", o: ["10%", "15%", "20%", "25%"], a: 2 },
+        { q: "28% of 450 = ?", o: ["116", "120", "124", "126"], a: 3 },
+        { q: "If 40% of a number is 120, what is the number?", o: ["250", "280", "300", "320"], a: 2 },
+        { q: "80% of 150 marks. How many marks?", o: ["110", "115", "120", "125"], a: 2 },
+        { q: "10000 to 8000. Percentage decrease?", o: ["10%", "15%", "20%", "25%"], a: 2 },
+        { q: "35% of 600 = ?", o: ["200", "210", "220", "230"], a: 1 },
+        { q: "12% discount on $250. Selling price?", o: ["$210", "$215", "$220", "$225"], a: 2 },
+        { q: "What percent of 400 is 80?", o: ["10%", "15%", "20%", "25%"], a: 2 },
+        { q: "Number increased by 30% becomes 390. Original?", o: ["250", "280", "300", "320"], a: 2 }
+      ],
+      "Profit & Loss": [
+        { q: "Pen bought $20, sold $28. Profit %?", o: ["30%", "35%", "40%", "45%"], a: 2 },
+        { q: "Bought $400, sold at 15% loss. SP?", o: ["$320", "$340", "$360", "$380"], a: 1 },
+        { q: "18% profit, CP $250. SP?", o: ["$285", "$290", "$295", "$300"], a: 2 },
+        { q: "Sold cycle $880 at 12% loss. CP?", o: ["$950", "$980", "$1000", "$1050"], a: 2 },
+        { q: "CP $120, SP $150. Profit %?", o: ["20%", "25%", "30%", "35%"], a: 1 },
+        { q: "Bought $500, sold $600. Profit %?", o: ["15%", "18%", "20%", "22%"], a: 2 },
+        { q: "Sold at 10% loss for $720. CP?", o: ["$750", "$780", "$800", "$820"], a: 2 },
+        { q: "25% profit, CP $240. SP?", o: ["$280", "$290", "$300", "$310"], a: 2 },
+        { q: "Sold TV $12000 at 20% loss. CP?", o: ["$14000", "$14500", "$15000", "$15500"], a: 2 },
+        { q: "CP $80, SP $100. Profit %?", o: ["20%", "25%", "30%", "35%"], a: 1 },
+        { q: "Bought cycle $800, sold $680. Loss %?", o: ["10%", "12%", "15%", "18%"], a: 2 },
+        { q: "Sold $900 at 12.5% profit. CP?", o: ["$780", "$790", "$800", "$810"], a: 2 },
+        { q: "Sold book $120 at 20% profit. CP?", o: ["$90", "$95", "$100", "$105"], a: 2 },
+        { q: "Sold mobile $2400 at 20% loss. CP?", o: ["$2800", "$2900", "$3000", "$3200"], a: 2 },
+        { q: "CP $200, SP $230. Profit %?", o: ["12%", "13%", "14%", "15%"], a: 3 },
+        { q: "Bought watch $450, sold $540. Profit %?", o: ["15%", "18%", "20%", "22%"], a: 2 },
+        { q: "Sold at 8% loss for $920. CP?", o: ["$950", "$980", "$1000", "$1020"], a: 2 },
+        { q: "15% profit, CP $200. SP?", o: ["$220", "$225", "$230", "$235"], a: 2 },
+        { q: "Sold table $1800 at 10% loss. CP?", o: ["$1900", "$1950", "$2000", "$2050"], a: 2 },
+        { q: "CP $150, SP $180. Profit %?", o: ["15%", "18%", "20%", "22%"], a: 2 },
+        { q: "Bought shirt $300, sold $240. Loss %?", o: ["15%", "18%", "20%", "22%"], a: 2 },
+        { q: "Sold $1200 at 20% profit. CP?", o: ["$900", "$950", "$1000", "$1050"], a: 2 },
+        { q: "Sold pen $36 at 20% profit. CP?", o: ["$28", "$29", "$30", "$31"], a: 2 },
+        { q: "Sold car $40000 at 20% loss. CP?", o: ["$45000", "$48000", "$50000", "$52000"], a: 2 },
+        { q: "CP $250, SP $300. Profit %?", o: ["15%", "18%", "20%", "22%"], a: 2 },
+        { q: "Bought laptop $800, sold $720. Loss %?", o: ["8%", "9%", "10%", "11%"], a: 2 },
+        { q: "Sold at 12% loss for $660. CP?", o: ["$720", "$740", "$750", "$760"], a: 2 }
+      ],
+      "Simple Interest": [
+        { q: "SI on $2000 at 8% p.a. for 3 years?", o: ["$420", "$440", "$460", "$480"], a: 3 },
+        { q: "Principal for $300 SI in 3 years at 5%?", o: ["$1500", "$1800", "$2000", "$2200"], a: 2 },
+        { q: "SI on a sum for 2 years at 10% is $400. Principal?", o: ["$1500", "$1800", "$2000", "$2200"], a: 2 },
+        { q: "$5000 amounts to $6500 in 3 years. Rate?", o: ["8%", "9%", "10%", "12%"], a: 2 },
+        { q: "Time for $3000 to become $4200 at 8% SI?", o: ["4", "5", "6", "7"], a: 1 },
+        { q: "SI on $4000 at 6% p.a. for 2 years?", o: ["$420", "$440", "$460", "$480"], a: 3 },
+        { q: "$2500 amounts to $3250 in 3 years. Rate?", o: ["8%", "9%", "10%", "12%"], a: 2 },
+        { q: "SI on $6000 at 5% p.a. for 4 years?", o: ["$1000", "$1100", "$1200", "$1300"], a: 2 },
+        { q: "Principal for $500 SI in 2 years at 10%?", o: ["$2000", "$2200", "$2400", "$2500"], a: 2 },
+        { q: "$8000 amounts to $10400 in 3 years. Rate?", o: ["8%", "9%", "10%", "12%"], a: 2 },
+        { q: "SI on $3500 at 7% p.a. for 2.5 years?", o: ["$600", "$612.50", "$625", "$637.50"], a: 1 },
+        { q: "Principal for $400 SI in 4 years at 5%?", o: ["$1800", "$1900", "$2000", "$2100"], a: 2 },
+        { q: "Time for $6000 to become $7200 at 8% SI?", o: ["2", "2.5", "3", "3.5"], a: 1 },
+        { q: "SI on $4500 at 6% p.a. for 3 years?", o: ["$780", "$790", "$800", "$810"], a: 3 },
+        { q: "$3000 amounts to $4200 in 5 years. Rate?", o: ["6%", "7%", "8%", "9%"], a: 2 },
+        { q: "SI on $7000 at 4% p.a. for 3.5 years?", o: ["$960", "$970", "$980", "$990"], a: 2 },
+        { q: "Principal for $600 SI in 3 years at 8%?", o: ["$2400", "$2500", "$2600", "$2700"], a: 1 },
+        { q: "$4000 amounts to $5200 in 3 years. Rate?", o: ["8%", "9%", "10%", "12%"], a: 2 },
+        { q: "Time for $5000 to become $6000 at 5% SI?", o: ["3", "4", "5", "6"], a: 1 },
+        { q: "SI on $2500 at 12% p.a. for 2.5 years?", o: ["$700", "$725", "$750", "$775"], a: 2 },
+        { q: "$10000 amounts to $14000 in 4 years. Rate?", o: ["8%", "9%", "10%", "12%"], a: 2 },
+        { q: "SI on $8000 at 6% p.a. for 5 years?", o: ["$2000", "$2100", "$2200", "$2400"], a: 3 },
+        { q: "Principal for $500 SI in 2.5 years at 8%?", o: ["$2400", "$2500", "$2600", "$2700"], a: 1 },
+        { q: "$5000 amounts to $7000 in 4 years. Rate?", o: ["8%", "9%", "10%", "12%"], a: 2 },
+        { q: "Time for $3000 to become $3900 at 6% SI?", o: ["4", "5", "6", "7"], a: 1 },
+        { q: "SI on $6000 at 7% p.a. for 3 years?", o: ["$1260", "$1280", "$1300", "$1320"], a: 0 },
+        { q: "$8000 amounts to $10400 in 3 years. Rate?", o: ["8%", "9%", "10%", "12%"], a: 2 }
+      ],
+      "Compound Interest": [
+        { q: "CI on $4000 at 10% p.a. for 2 years?", o: ["$800", "$820", "$840", "$860"], a: 2 },
+        { q: "Amount on $5000 for 2 years at 8% compounded?", o: ["$5820", "$5832", "$5840", "$5850"], a: 1 },
+        { q: "CI on a sum for 2 years at 5% is $410. Principal?", o: ["$3500", "$3800", "$4000", "$4200"], a: 2 },
+        { q: "$6000 becomes $7260 in 2 years at CI. Rate?", o: ["8%", "9%", "10%", "12%"], a: 2 },
+        { q: "CI on $8000 for 3 years at 6% p.a.?", o: ["$1528", "$1536", "$1540", "$1550"], a: 0 },
+        { q: "CI on $3000 at 10% for 2 years?", o: ["$600", "$610", "$620", "$630"], a: 2 },
+        { q: "Amount on $4000 for 2 years at 5% compounded?", o: ["$4410", "$4420", "$4430", "$4440"], a: 0 },
+        { q: "CI on a sum for 2 years at 4% is $408. Sum?", o: ["$4500", "$4800", "$5000", "$5200"], a: 2 },
+        { q: "$5000 becomes $6050 in 2 years at CI. Rate?", o: ["8%", "9%", "10%", "11%"], a: 2 },
+        { q: "CI on $6000 for 2 years at 8% p.a.?", o: ["$960", "$980", "$998.40", "$1020"], a: 2 },
+        { q: "CI on $2000 at 15% for 2 years?", o: ["$600", "$620", "$640", "$645"], a: 3 },
+        { q: "Amount on $5000 for 3 years at 4% compounded?", o: ["$5624.32", "$5630", "$5640", "$5650"], a: 0 },
+        { q: "CI on a sum for 2 years at 10% is $630. Sum?", o: ["$2500", "$2700", "$3000", "$3200"], a: 2 },
+        { q: "$4000 becomes $4840 in 2 years at CI. Rate?", o: ["8%", "9%", "10%", "12%"], a: 2 },
+        { q: "CI on $7000 for 2 years at 6% p.a.?", o: ["$840", "$865.20", "$880", "$900"], a: 1 },
+        { q: "CI on $8000 at 12% for 2 years?", o: ["$1920", "$1950", "$1980", "$2035.20"], a: 3 },
+        { q: "Amount on $6000 for 2 years at 10% compounded?", o: ["$7260", "$7300", "$7360", "$7400"], a: 0 },
+        { q: "CI on a sum for 2 years at 8% is $832. Sum?", o: ["$4800", "$5000", "$5200", "$5400"], a: 1 },
+        { q: "$3000 becomes $3630 in 2 years at CI. Rate?", o: ["8%", "9%", "10%", "12%"], a: 2 },
+        { q: "CI on $5000 for 3 years at 5% p.a.?", o: ["$750", "$770", "$788.13", "$800"], a: 2 },
+        { q: "CI on $4000 at 8% for 2 years?", o: ["$640", "$665.60", "$680", "$700"], a: 1 },
+        { q: "Amount on $7000 for 2 years at 6% compounded?", o: ["$7850", "$7865.20", "$7870", "$7880"], a: 1 },
+        { q: "CI on a sum for 2 years at 12% is $1272. Sum?", o: ["$4500", "$4800", "$5000", "$5200"], a: 2 },
+        { q: "$2000 becomes $2420 in 2 years at CI. Rate?", o: ["8%", "9%", "10%", "12%"], a: 2 },
+        { q: "CI on $9000 for 2 years at 7% p.a.?", o: ["$1260", "$1304.10", "$1340", "$1360"], a: 1 },
+        { q: "CI on $5000 at 10% for 3 years?", o: ["$1500", "$1550", "$1655", "$1700"], a: 2 },
+        { q: "Amount on $8000 for 2 years at 8% compounded?", o: ["$9320", "$9331.20", "$9350", "$9400"], a: 1 }
+      ],
+      "Ratio & Proportion": [
+        { q: "If a:b = 3:4 and b:c = 5:6, find a:c.", o: ["5:8", "8:15", "15:24", "3:5"], a: 0 },
+        { q: "Divide $1500 between A and B in ratio 2:3.", o: ["$500:$1000", "$600:$900", "$700:$800", "$550:$950"], a: 1 },
+        { q: "If 3, 7, x, 14 are in proportion, find x.", o: ["5", "6", "7", "8"], a: 1 },
+        { q: "Mother:daughter = 7:2. Mother 42, daughter's age?", o: ["10", "12", "14", "16"], a: 1 },
+        { q: "12 workers in 15 days. Workers needed for 9 days?", o: ["15", "18", "20", "22"], a: 2 },
+        { q: "If a:b = 2:3 and b:c = 4:5, find a:c.", o: ["8:15", "2:5", "4:15", "6:15"], a: 0 },
+        { q: "Divide $1800 in ratio 3:5.", o: ["$650:$1150", "$675:$1125", "$700:$1100", "$750:$1050"], a: 1 },
+        { q: "If 4, 8, x, 16 are in proportion, find x.", o: ["6", "7", "8", "9"], a: 2 },
+        { q: "Heights ratio 4:5. First 16m, second height?", o: ["18m", "19m", "20m", "22m"], a: 2 },
+        { q: "15 men in 20 days. 25 men take how many days?", o: ["10", "11", "12", "13"], a: 2 },
+        { q: "If a:b = 5:6 and b:c = 7:8, find a:c.", o: ["35:48", "5:8", "7:6", "5:7"], a: 0 },
+        { q: "Divide $2000 in ratio 3:5.", o: ["$700:$1300", "$750:$1250", "$800:$1200", "$850:$1150"], a: 1 },
+        { q: "If 2, 5, x, 20 are in proportion, find x.", o: ["6", "7", "8", "9"], a: 2 },
+        { q: "Father:son = 5:2. Father 50, son's age?", o: ["15", "18", "20", "22"], a: 2 },
+        { q: "8 workers in 30 days. 12 workers take?", o: ["15", "18", "20", "22"], a: 2 },
+        { q: "If a:b = 3:5 and b:c = 2:3, find a:c.", o: ["2:5", "3:5", "6:15", "3:10"], a: 0 },
+        { q: "Divide $2400 in ratio 3:5.", o: ["$850:$1550", "$900:$1500", "$950:$1450", "$1000:$1400"], a: 1 },
+        { q: "If 3, 9, x, 27 are in proportion, find x.", o: ["6", "7", "8", "9"], a: 3 },
+        { q: "Weights ratio 3:4. First 45kg, second weight?", o: ["55kg", "58kg", "60kg", "62kg"], a: 2 },
+        { q: "10 men in 24 days. 15 men take?", o: ["12", "14", "16", "18"], a: 2 },
+        { q: "If a:b = 4:5 and b:c = 3:4, find a:c.", o: ["3:5", "4:5", "12:20", "3:4"], a: 0 },
+        { q: "Divide $3000 in ratio 2:3.", o: ["$1100:$1900", "$1150:$1850", "$1200:$1800", "$1250:$1750"], a: 2 },
+        { q: "If 5, 10, x, 30 are in proportion, find x.", o: ["12", "13", "14", "15"], a: 3 },
+        { q: "Strings ratio 5:7. First 25m, second length?", o: ["30m", "33m", "35m", "38m"], a: 2 },
+        { q: "6 men in 28 days. 8 men take?", o: ["18", "19", "20", "21"], a: 3 },
+        { q: "If a:b = 2:7 and b:c = 3:5, find a:c.", o: ["6:35", "2:5", "3:7", "6:21"], a: 0 },
+        { q: "Divide $3600 in ratio 4:5.", o: ["$1550:$2050", "$1600:$2000", "$1650:$1950", "$1700:$1900"], a: 1 }
+      ],
+      "Average": [
+        { q: "Average of 22, 24, 26, 28, 30?", o: ["24", "25", "26", "27"], a: 2 },
+        { q: "Average of 6 numbers is 25. One removed, average 23. Removed number?", o: ["30", "32", "34", "36"], a: 2 },
+        { q: "Average age of 4 friends 22. Ages 18,20,24. Fourth age?", o: ["22", "24", "26", "28"], a: 2 },
+        { q: "Scores 70,75,80,85,90. Average?", o: ["78", "79", "80", "81"], a: 2 },
+        { q: "Average of 8 numbers is 20. Each increased by 5. New average?", o: ["20", "22", "24", "25"], a: 3 },
+        { q: "Average of 15,20,25,30,35,40?", o: ["25", "26", "27.5", "28"], a: 2 },
+        { q: "Average of 5 numbers 30. One removed, average 28. Removed?", o: ["34", "36", "38", "40"], a: 2 },
+        { q: "Average age of 5 friends 25. Four ages 22,24,26,28. Fifth?", o: ["22", "23", "25", "27"], a: 2 },
+        { q: "Scores 85,90,75,80,95. Average?", o: ["80", "82", "84", "85"], a: 3 },
+        { q: "Average of 6 numbers 30. Each increased by 10. New average?", o: ["30", "32", "35", "40"], a: 3 },
+        { q: "Average of 18,22,26,30,34,38?", o: ["27", "28", "29", "30"], a: 1 },
+        { q: "Average of 4 numbers 28. One removed, average 25. Removed?", o: ["30", "32", "34", "37"], a: 3 },
+        { q: "Average age of 6 friends 28. Five ages 24,26,28,30,32. Sixth?", o: ["24", "26", "28", "30"], a: 2 },
+        { q: "Scores 92,85,78,96,89. Average?", o: ["86", "87", "88", "89"], a: 2 },
+        { q: "Average of 10 numbers 35. Each decreased by 8. New average?", o: ["25", "26", "27", "28"], a: 2 },
+        { q: "Average of 12,16,20,24,28,32?", o: ["20", "21", "22", "23"], a: 2 },
+        { q: "Average of 7 numbers 40. Two removed, average 38. Sum of removed?", o: ["72", "74", "76", "80"], a: 2 },
+        { q: "Average age of 7 friends 26. Six ages 22,24,26,28,30,32. Seventh?", o: ["18", "20", "22", "24"], a: 1 },
+        { q: "Scores 88,92,85,90,95. Average?", o: ["88", "89", "90", "92"], a: 2 },
+        { q: "Average of 12 numbers 50. Each increased by 15. New average?", o: ["55", "58", "60", "65"], a: 3 },
+        { q: "Average of 25,30,35,40,45,50?", o: ["35", "36", "37.5", "38"], a: 2 },
+        { q: "Average of 5 numbers 45. One removed, average 42. Removed?", o: ["50", "52", "55", "57"], a: 2 },
+        { q: "Average age of 5 friends 30. Three ages 28,32,30. Sum of other two?", o: ["58", "59", "60", "61"], a: 2 },
+        { q: "Scores 78,82,88,91,86. Average?", o: ["83", "84", "85", "86"], a: 2 },
+        { q: "Average of 8 numbers 25. Each increased by 12. New average?", o: ["33", "35", "37", "38"], a: 2 },
+        { q: "Average of 10,20,30,40,50,60,70?", o: ["35", "36", "37", "40"], a: 3 },
+        { q: "Average of 9 numbers 55. Three removed, average 52. Sum of removed?", o: ["150", "153", "156", "159"], a: 3 }
+      ],
+      "Mixtures": [
+        { q: "40% acid solution. Water to add to 20L to make 25% acid?", o: ["8L", "10L", "12L", "15L"], a: 2 },
+        { q: "70% milk. Water to add to 20L to make 50% milk?", o: ["4L", "6L", "8L", "10L"], a: 2 },
+        { q: "Alloys copper:zinc = 2:3 and 4:5 mixed equal. Copper:zinc?", o: ["18:23", "20:25", "22:27", "24:29"], a: 0 },
+        { q: "50L milk. 10L removed and replaced with water. Milk %?", o: ["70%", "75%", "80%", "85%"], a: 2 },
+        { q: "Pure alcohol to add to 30L 60% alcohol to make 80%?", o: ["20L", "25L", "30L", "35L"], a: 2 },
+        { q: "30% salt solution. Water to add to 15L to make 20% salt?", o: ["5L", "7L", "7.5L", "8L"], a: 2 },
+        { q: "60% acid. Water to add to 25L to make 40% acid?", o: ["10L", "12L", "12.5L", "15L"], a: 2 },
+        { q: "Alloys silver:copper = 3:4 and 5:6 mixed equal. Silver:copper?", o: ["41:50", "42:51", "43:52", "44:53"], a: 0 },
+        { q: "40L milk. 8L removed and replaced with water. Milk %?", o: ["76%", "78%", "80%", "82%"], a: 2 },
+        { q: "Pure acid to add to 20L 50% acid to make 70%?", o: ["10L", "12L", "13.33L", "15L"], a: 2 },
+        { q: "25% salt. Water to add to 12L to make 15% salt?", o: ["6L", "7L", "8L", "9L"], a: 2 },
+        { q: "75% milk. Water to add to 16L to make 60% milk?", o: ["3L", "4L", "5L", "6L"], a: 1 },
+        { q: "Alloys copper:aluminum = 1:2 and 3:4 mixed equal. Copper:aluminum?", o: ["11:16", "12:17", "13:18", "14:19"], a: 0 },
+        { q: "60L milk. 12L removed and replaced with water. Milk %?", o: ["76%", "78%", "80%", "82%"], a: 2 },
+        { q: "Pure alcohol to add to 40L 55% alcohol to make 75%?", o: ["20L", "25L", "30L", "32L"], a: 2 },
+        { q: "35% acid. Water to add to 18L to make 20% acid?", o: ["10L", "11L", "12L", "13.5L"], a: 3 },
+        { q: "65% milk. Water to add to 15L to make 50% milk?", o: ["4L", "4.5L", "5L", "5.5L"], a: 1 },
+        { q: "Alloys gold:silver = 2:5 and 4:7 mixed equal. Gold:silver?", o: ["22:39", "23:40", "24:41", "25:42"], a: 0 },
+        { q: "30L milk. 6L removed and replaced with water. Milk %?", o: ["72%", "76%", "80%", "84%"], a: 1 },
+        { q: "Pure acid to add to 25L 40% acid to make 60%?", o: ["10L", "12L", "12.5L", "15L"], a: 2 },
+        { q: "20% salt. Water to add to 10L to make 12% salt?", o: ["5L", "6L", "6.67L", "7L"], a: 2 },
+        { q: "80% milk. Water to add to 12L to make 60% milk?", o: ["3L", "4L", "5L", "6L"], a: 1 },
+        { q: "Alloys zinc:copper = 3:5 and 6:7 mixed equal. Zinc:copper?", o: ["33:44", "34:45", "35:46", "36:47"], a: 0 },
+        { q: "45L milk. 9L removed and replaced with water. Milk %?", o: ["72%", "76%", "80%", "84%"], a: 2 },
+        { q: "Pure alcohol to add to 35L 45% alcohol to make 65%?", o: ["15L", "18L", "20L", "22L"], a: 2 },
+        { q: "28% salt. Water to add to 14L to make 18% salt?", o: ["6L", "7L", "7.78L", "8L"], a: 2 },
+        { q: "72% milk. Water to add to 18L to make 55% milk?", o: ["5L", "5.5L", "6L", "6.5L"], a: 1 }
+      ],
+      "Time & Work": [
+        { q: "A in 10 days, B in 15 days. Together?", o: ["5", "6", "7", "8"], a: 1 },
+        { q: "8 men in 12 days. Men for 6 days?", o: ["12", "14", "16", "18"], a: 2 },
+        { q: "A+B in 8 days. A alone in 12 days. B alone?", o: ["20", "22", "24", "26"], a: 2 },
+        { q: "5 men in 16 days. Men for 10 days?", o: ["6", "7", "8", "9"], a: 2 },
+        { q: "A in 12 days. B 20% more efficient. B days?", o: ["8", "9", "10", "11"], a: 2 },
+        { q: "A in 6, B in 8, C in 12 days. Together?", o: ["2.5", "2.67", "3", "3.5"], a: 1 },
+        { q: "10 men in 15 days. 20 men take?", o: ["6", "7", "7.5", "8"], a: 2 },
+        { q: "A+B in 10, B+C in 15, A+C in 12. A+B+C?", o: ["6", "7", "8", "9"], a: 2 },
+        { q: "A twice as efficient as B. A in 8 days. B days?", o: ["12", "14", "16", "18"], a: 2 },
+        { q: "4M+6W in 8 days. 3M+7W in 10 days. 5M+5W?", o: ["6", "7", "8", "9"], a: 0 },
+        { q: "A in 5, B in 10, C in 15 days. Together?", o: ["2.5", "2.73", "3", "3.5"], a: 1 },
+        { q: "12 men in 20 days. 8 men take?", o: ["25", "28", "30", "32"], a: 2 },
+        { q: "A+B in 6 days. A alone in 9 days. B alone?", o: ["14", "16", "18", "20"], a: 2 },
+        { q: "6M+4W in 10 days. 4M+6W in 12 days. 3M+5W?", o: ["15", "16", "18", "20"], a: 0 },
+        { q: "A 50% more efficient than B. B in 18 days. A days?", o: ["8", "9", "10", "12"], a: 3 },
+        { q: "A in 8, B in 12, C in 16 days. Together?", o: ["3.5", "3.75", "4", "4.5"], a: 1 },
+        { q: "15 men in 12 days. 10 men take?", o: ["15", "16", "18", "20"], a: 2 },
+        { q: "A+B in 12 days. A alone in 20 days. B alone?", o: ["25", "28", "30", "32"], a: 2 },
+        { q: "5M+7W in 10 days. 7M+5W in 8 days. 4M+6W?", o: ["12", "13", "14", "15"], a: 0 },
+        { q: "A 25% more efficient than B. A in 16 days. B days?", o: ["18", "20", "22", "24"], a: 1 },
+        { q: "A in 7, B in 14, C in 21 days. Together?", o: ["3", "3.5", "4", "4.5"], a: 2 },
+        { q: "20 men in 10 days. 25 men take?", o: ["6", "7", "8", "9"], a: 2 },
+        { q: "A+B in 15 days. A alone in 25 days. B alone?", o: ["30", "35", "37.5", "40"], a: 2 },
+        { q: "8M+6W in 6 days. 6M+8W in 8 days. 5M+7W?", o: ["10", "11", "12", "13"], a: 0 },
+        { q: "A 40% more efficient than B. B in 21 days. A days?", o: ["12", "13", "14", "15"], a: 3 },
+        { q: "A in 9, B in 15, C in 18 days. Together?", o: ["3.5", "3.75", "4", "4.5"], a: 2 },
+        { q: "18 men in 8 days. 12 men take?", o: ["10", "11", "12", "13"], a: 2 }
+      ],
+
+      // ============================================================
+      // NEW TOPICS ADDED WITH 25+ UNIQUE QUESTIONS EACH
+      // ============================================================
+
+      // ------------------------------------------------
+      // PIPES & CISTERNS - 27 Unique Questions
+      // ------------------------------------------------
+      "Pipes & Cisterns": [
+        { q: "Pipe A fills in 6 hours, Pipe B empties in 8 hours. Both opened, time to fill?", o: ["20h", "22h", "24h", "26h"], a: 2 },
+        { q: "Pipe fills in 12 hours. Due to leak, takes 16 hours. Leak to empty time?", o: ["40h", "44h", "48h", "52h"], a: 2 },
+        { q: "Two pipes fill in 4 and 6 hours. Together time?", o: ["2.2h", "2.4h", "2.6h", "2.8h"], a: 1 },
+        { q: "Pipe fills in 8 hours, another empties in 12 hours. Both opened, fill time?", o: ["20h", "22h", "24h", "26h"], a: 2 },
+        { q: "Three pipes fill in 2, 3 and 4 hours. Together time?", o: ["0.92h", "1.08h", "1.15h", "1.25h"], a: 0 },
+        { q: "Pipe A fills in 5 hours, Pipe B empties in 10 hours. Both opened, fill time?", o: ["8h", "9h", "10h", "12h"], a: 2 },
+        { q: "Pipe fills tank in 3 hours. Due to leak, takes 4 hours. Leak empties in?", o: ["10h", "11h", "12h", "14h"], a: 2 },
+        { q: "Two pipes fill in 3 and 5 hours. Together time?", o: ["1.5h", "1.67h", "1.875h", "2h"], a: 2 },
+        { q: "Pipe fills in 10 hours, empties in 15 hours. Both opened, fill time?", o: ["20h", "25h", "30h", "35h"], a: 2 },
+        { q: "Three pipes fill in 4, 6 and 8 hours. Together time?", o: ["1.5h", "1.6h", "1.8h", "2h"], a: 2 },
+        { q: "Pipe A fills in 2 hours, Pipe B empties in 6 hours. Both opened, fill time?", o: ["2h", "3h", "4h", "5h"], a: 1 },
+        { q: "Pipe fills tank in 8 hours. Due to leak, takes 12 hours. Leak empties in?", o: ["20h", "22h", "24h", "26h"], a: 2 },
+        { q: "Two pipes fill in 2 and 8 hours. Together time?", o: ["1.2h", "1.4h", "1.6h", "1.8h"], a: 2 },
+        { q: "Pipe fills in 12 hours, empties in 18 hours. Both opened, fill time?", o: ["30h", "34h", "36h", "40h"], a: 2 },
+        { q: "Three pipes fill in 3, 6 and 9 hours. Together time?", o: ["1.2h", "1.4h", "1.6h", "1.8h"], a: 2 },
+        { q: "Pipe A fills in 4 hours, Pipe B empties in 12 hours. Both opened, fill time?", o: ["4h", "5h", "6h", "8h"], a: 2 },
+        { q: "Pipe fills tank in 6 hours. Due to leak, takes 8 hours. Leak empties in?", o: ["18h", "20h", "22h", "24h"], a: 2 },
+        { q: "Two pipes fill in 5 and 7 hours. Together time?", o: ["2.5h", "2.7h", "2.9h", "3.1h"], a: 2 },
+        { q: "Pipe fills in 15 hours, empties in 20 hours. Both opened, fill time?", o: ["40h", "45h", "50h", "60h"], a: 2 },
+        { q: "Three pipes fill in 5, 10 and 15 hours. Together time?", o: ["2.5h", "2.7h", "3h", "3.3h"], a: 2 },
+        { q: "Pipe A fills in 3 hours, Pipe B empties in 9 hours. Both opened, fill time?", o: ["3h", "4h", "4.5h", "5h"], a: 2 },
+        { q: "Pipe fills tank in 10 hours. Due to leak, takes 15 hours. Leak empties in?", o: ["25h", "28h", "30h", "32h"], a: 2 },
+        { q: "Two pipes fill in 6 and 10 hours. Together time?", o: ["3.5h", "3.75h", "4h", "4.25h"], a: 1 },
+        { q: "Pipe fills in 20 hours, empties in 30 hours. Both opened, fill time?", o: ["50h", "55h", "60h", "65h"], a: 2 },
+        { q: "Three pipes fill in 7, 14 and 21 hours. Together time?", o: ["3h", "3.5h", "4h", "4.5h"], a: 2 },
+        { q: "Pipe A fills in 8 hours, Pipe B empties in 24 hours. Both opened, fill time?", o: ["10h", "12h", "14h", "16h"], a: 1 },
+        { q: "Pipe fills tank in 4 hours. Due to leak, takes 6 hours. Leak empties in?", o: ["10h", "11h", "12h", "14h"], a: 2 }
+      ],
+
+      // ------------------------------------------------
+      // TIME SPEED & DISTANCE - 27 Unique Questions
+      // ------------------------------------------------
+      "Time Speed & Distance": [
+        { q: "Car travels at 55 km/h. Distance in 4.5 hours?", o: ["240km", "245km", "247.5km", "250km"], a: 2 },
+        { q: "Train travels 360 km in 6 hours. Speed in m/s?", o: ["16.67", "18.33", "20", "21.67"], a: 0 },
+        { q: "Two cars opposite directions at 45 and 65 km/h. Distance after 4 hours?", o: ["400km", "420km", "440km", "460km"], a: 2 },
+        { q: "Walks at 5 km/h for 4h, then 7 km/h for 3h. Average speed?", o: ["5.5", "5.8", "6", "6.2"], a: 1 },
+        { q: "Cyclist travels 120 km at 40 km/h. Time taken?", o: ["2h", "2.5h", "3h", "3.5h"], a: 2 },
+        { q: "Car travels 60 km/h. Time to cover 240 km?", o: ["3h", "3.5h", "4h", "4.5h"], a: 2 },
+        { q: "Train covers 300 km in 5 hours. Speed?", o: ["55km/h", "60km/h", "65km/h", "70km/h"], a: 1 },
+        { q: "Person walks 10 km in 2 hours. Speed?", o: ["4km/h", "5km/h", "6km/h", "7km/h"], a: 1 },
+        { q: "Car speed 72 km/h. Distance in 3.5 hours?", o: ["240km", "245km", "252km", "260km"], a: 2 },
+        { q: "Train speed 54 km/h. Time to cover 270 km?", o: ["4h", "4.5h", "5h", "5.5h"], a: 2 },
+        { q: "Cyclist speed 15 km/h. Distance in 2.4 hours?", o: ["32km", "34km", "36km", "38km"], a: 2 },
+        { q: "Car covers 180 km in 3 hours. Speed in m/s?", o: ["15", "16.67", "18.33", "20"], a: 1 },
+        { q: "Train speed 90 km/h. Time to cover 450 km?", o: ["4h", "4.5h", "5h", "5.5h"], a: 2 },
+        { q: "Person walks 8 km in 1.6 hours. Speed?", o: ["4km/h", "5km/h", "6km/h", "7km/h"], a: 1 },
+        { q: "Car travels at 80 km/h. Distance in 2.75 hours?", o: ["210km", "215km", "220km", "225km"], a: 2 },
+        { q: "Train speed 72 km/h. Time to cover 360 km?", o: ["4h", "4.5h", "5h", "5.5h"], a: 2 },
+        { q: "Cyclist speed 12 km/h. Distance in 3.5 hours?", o: ["38km", "40km", "42km", "44km"], a: 2 },
+        { q: "Car covers 250 km in 5 hours. Speed?", o: ["45km/h", "50km/h", "55km/h", "60km/h"], a: 1 },
+        { q: "Train speed 108 km/h. Time to cover 540 km?", o: ["4h", "4.5h", "5h", "5.5h"], a: 2 },
+        { q: "Person walks 12 km in 2.4 hours. Speed?", o: ["4km/h", "5km/h", "6km/h", "7km/h"], a: 1 },
+        { q: "Car travels at 65 km/h. Distance in 3.2 hours?", o: ["200km", "205km", "208km", "210km"], a: 2 },
+        { q: "Train speed 126 km/h. Time to cover 630 km?", o: ["4h", "4.5h", "5h", "5.5h"], a: 2 },
+        { q: "Cyclist speed 18 km/h. Distance in 2.5 hours?", o: ["40km", "42km", "45km", "48km"], a: 2 },
+        { q: "Car covers 320 km in 4 hours. Speed in m/s?", o: ["20", "22.22", "24.44", "26.67"], a: 1 },
+        { q: "Train speed 144 km/h. Time to cover 720 km?", o: ["4h", "4.5h", "5h", "5.5h"], a: 2 },
+        { q: "Person walks 15 km in 3 hours. Speed?", o: ["4km/h", "5km/h", "6km/h", "7km/h"], a: 1 },
+        { q: "Car travels at 75 km/h. Distance in 2.8 hours?", o: ["200km", "205km", "210km", "215km"], a: 2 }
+      ],
+
+      // ------------------------------------------------
+      // BOATS & STREAMS - 27 Unique Questions
+      // ------------------------------------------------
+      "Boats & Streams": [
+        { q: "Boat goes 28 km downstream in 4 hours. Stream 2 km/h. Boat speed in still water?", o: ["4km/h", "5km/h", "6km/h", "7km/h"], a: 1 },
+        { q: "Man rows 18 km/h in still water. Stream 4 km/h. Downstream speed?", o: ["20km/h", "22km/h", "24km/h", "26km/h"], a: 1 },
+        { q: "Boat travels 24 km upstream in 6 hours. Boat speed 7 km/h. Stream speed?", o: ["1km/h", "2km/h", "3km/h", "4km/h"], a: 2 },
+        { q: "Boat takes 3 hours to cover 36 km downstream. Stream 4 km/h. Boat speed?", o: ["6km/h", "8km/h", "10km/h", "12km/h"], a: 1 },
+        { q: "Man rows 16 km upstream in 4 hours. Stream 2 km/h. Man's speed in still water?", o: ["4km/h", "5km/h", "6km/h", "7km/h"], a: 2 },
+        { q: "Boat speed in still water 12 km/h. Stream 3 km/h. Downstream speed?", o: ["13km/h", "14km/h", "15km/h", "16km/h"], a: 2 },
+        { q: "Boat goes 40 km downstream in 5 hours. Stream 2 km/h. Boat speed?", o: ["6km/h", "8km/h", "10km/h", "12km/h"], a: 0 },
+        { q: "Man rows 10 km upstream in 2 hours. Stream 3 km/h. Man's speed?", o: ["6km/h", "7km/h", "8km/h", "9km/h"], a: 2 },
+        { q: "Boat speed in still water 15 km/h. Stream 5 km/h. Upstream speed?", o: ["8km/h", "9km/h", "10km/h", "11km/h"], a: 2 },
+        { q: "Boat goes 30 km downstream in 3 hours. Stream 4 km/h. Boat speed?", o: ["5km/h", "6km/h", "7km/h", "8km/h"], a: 1 },
+        { q: "Man rows 20 km upstream in 5 hours. Stream 2 km/h. Man's speed?", o: ["5km/h", "6km/h", "7km/h", "8km/h"], a: 1 },
+        { q: "Boat speed in still water 20 km/h. Stream 6 km/h. Downstream speed?", o: ["24km/h", "25km/h", "26km/h", "27km/h"], a: 2 },
+        { q: "Boat goes 50 km downstream in 5 hours. Stream 3 km/h. Boat speed?", o: ["5km/h", "6km/h", "7km/h", "8km/h"], a: 2 },
+        { q: "Man rows 25 km upstream in 5 hours. Stream 4 km/h. Man's speed?", o: ["7km/h", "8km/h", "9km/h", "10km/h"], a: 2 },
+        { q: "Boat speed in still water 10 km/h. Stream 2 km/h. Upstream speed?", o: ["6km/h", "7km/h", "8km/h", "9km/h"], a: 2 },
+        { q: "Boat goes 36 km downstream in 4 hours. Stream 3 km/h. Boat speed?", o: ["5km/h", "6km/h", "7km/h", "8km/h"], a: 1 },
+        { q: "Man rows 15 km upstream in 3 hours. Stream 2 km/h. Man's speed?", o: ["5km/h", "6km/h", "7km/h", "8km/h"], a: 2 },
+        { q: "Boat speed in still water 25 km/h. Stream 7 km/h. Downstream speed?", o: ["30km/h", "31km/h", "32km/h", "33km/h"], a: 2 },
+        { q: "Boat goes 60 km downstream in 6 hours. Stream 4 km/h. Boat speed?", o: ["5km/h", "6km/h", "7km/h", "8km/h"], a: 1 },
+        { q: "Man rows 30 km upstream in 6 hours. Stream 5 km/h. Man's speed?", o: ["8km/h", "9km/h", "10km/h", "11km/h"], a: 2 },
+        { q: "Boat speed in still water 8 km/h. Stream 3 km/h. Upstream speed?", o: ["4km/h", "5km/h", "6km/h", "7km/h"], a: 1 },
+        { q: "Boat goes 45 km downstream in 5 hours. Stream 2 km/h. Boat speed?", o: ["5km/h", "6km/h", "7km/h", "8km/h"], a: 2 },
+        { q: "Man rows 18 km upstream in 3 hours. Stream 3 km/h. Man's speed?", o: ["6km/h", "7km/h", "8km/h", "9km/h"], a: 2 },
+        { q: "Boat speed in still water 30 km/h. Stream 8 km/h. Downstream speed?", o: ["36km/h", "37km/h", "38km/h", "39km/h"], a: 2 },
+        { q: "Boat goes 70 km downstream in 7 hours. Stream 5 km/h. Boat speed?", o: ["5km/h", "6km/h", "7km/h", "8km/h"], a: 1 },
+        { q: "Man rows 35 km upstream in 7 hours. Stream 6 km/h. Man's speed?", o: ["9km/h", "10km/h", "11km/h", "12km/h"], a: 2 },
+        { q: "Boat speed in still water 6 km/h. Stream 1 km/h. Upstream speed?", o: ["3km/h", "4km/h", "5km/h", "6km/h"], a: 2 }
+      ],
+
+      // ------------------------------------------------
+      // TRAINS - 27 Unique Questions
+      // ------------------------------------------------
+      "Trains": [
+        { q: "Train covers 300 km in 5 hours. Speed?", o: ["55km/h", "60km/h", "65km/h", "70km/h"], a: 1 },
+        { q: "Train 180 m long passes a pole in 18 seconds. Speed in m/s?", o: ["8m/s", "9m/s", "10m/s", "11m/s"], a: 2 },
+        { q: "Two trains 150m and 250m long opposite at 50 and 70 km/h. Time to cross?", o: ["10s", "12s", "14s", "16s"], a: 1 },
+        { q: "300m train passes 200m bridge in 25 seconds. Speed?", o: ["16m/s", "18m/s", "20m/s", "22m/s"], a: 2 },
+        { q: "Train travels at 90 km/h. Time to cross 250m platform?", o: ["8s", "10s", "12s", "14s"], a: 1 },
+        { q: "Train 240m long passes a pole in 16 seconds. Speed in m/s?", o: ["13m/s", "14m/s", "15m/s", "16m/s"], a: 2 },
+        { q: "Two trains 200m and 300m same direction at 60 and 80 km/h. Time to cross?", o: ["80s", "85s", "90s", "95s"], a: 2 },
+        { q: "350m train passes 250m bridge in 30 seconds. Speed?", o: ["18m/s", "19m/s", "20m/s", "21m/s"], a: 2 },
+        { q: "Train travels at 108 km/h. Time to cross 300m platform?", o: ["8s", "9s", "10s", "11s"], a: 2 },
+        { q: "Train 150m long passes a pole in 10 seconds. Speed in km/h?", o: ["50km/h", "54km/h", "58km/h", "60km/h"], a: 1 },
+        { q: "Two trains 180m and 220m opposite at 40 and 60 km/h. Time to cross?", o: ["12s", "13s", "14.4s", "15s"], a: 2 },
+        { q: "400m train passes 300m bridge in 35 seconds. Speed?", o: ["18m/s", "19m/s", "20m/s", "21m/s"], a: 2 },
+        { q: "Train travels at 126 km/h. Time to cross 350m platform?", o: ["8s", "9s", "10s", "11s"], a: 2 },
+        { q: "Train 200m long passes a pole in 14 seconds. Speed in km/h?", o: ["48km/h", "50km/h", "51.4km/h", "54km/h"], a: 2 },
+        { q: "Two trains 250m and 350m same direction at 70 and 90 km/h. Time to cross?", o: ["100s", "105s", "108s", "110s"], a: 2 },
+        { q: "450m train passes 350m bridge in 40 seconds. Speed?", o: ["18m/s", "19m/s", "20m/s", "21m/s"], a: 2 },
+        { q: "Train travels at 144 km/h. Time to cross 400m platform?", o: ["8s", "9s", "10s", "11s"], a: 2 },
+        { q: "Train 120m long passes a pole in 8 seconds. Speed in km/h?", o: ["50km/h", "54km/h", "58km/h", "60km/h"], a: 1 },
+        { q: "Two trains 160m and 240m opposite at 45 and 55 km/h. Time to cross?", o: ["12s", "13s", "14.4s", "15s"], a: 2 },
+        { q: "500m train passes 400m bridge in 45 seconds. Speed?", o: ["18m/s", "19m/s", "20m/s", "21m/s"], a: 2 },
+        { q: "Train travels at 162 km/h. Time to cross 450m platform?", o: ["8s", "9s", "10s", "11s"], a: 2 },
+        { q: "Train 250m long passes a pole in 18 seconds. Speed in km/h?", o: ["48km/h", "50km/h", "51.4km/h", "54km/h"], a: 2 },
+        { q: "Two trains 300m and 400m same direction at 80 and 100 km/h. Time to cross?", o: ["120s", "125s", "126s", "130s"], a: 2 },
+        { q: "550m train passes 450m bridge in 50 seconds. Speed?", o: ["18m/s", "19m/s", "20m/s", "21m/s"], a: 2 },
+        { q: "Train travels at 180 km/h. Time to cross 500m platform?", o: ["8s", "9s", "10s", "11s"], a: 2 },
+        { q: "Train 300m long passes a pole in 20 seconds. Speed in km/h?", o: ["50km/h", "54km/h", "58km/h", "60km/h"], a: 1 },
+        { q: "Two trains 350m and 450m opposite at 55 and 65 km/h. Time to cross?", o: ["20s", "22s", "24s", "26s"], a: 2 }
+      ],
+
+      // ------------------------------------------------
+      // PERMUTATIONS - 27 Unique Questions
+      // ------------------------------------------------
+      "Permutations": [
+        { q: "4 people arranged in a row? Ways?", o: ["12", "16", "20", "24"], a: 3 },
+        { q: "3-letter words from A,B,C,D without repetition?", o: ["18", "20", "22", "24"], a: 3 },
+        { q: "5 books on shelf, 2 specific together? Ways?", o: ["48", "60", "72", "84"], a: 0 },
+        { q: "6 people around circular table? Ways?", o: ["100", "110", "120", "130"], a: 2 },
+        { q: "4-digit numbers from 1,2,3,4 without repetition?", o: ["20", "24", "28", "32"], a: 1 },
+        { q: "5 people in a row? Ways?", o: ["100", "110", "120", "130"], a: 2 },
+        { q: "3-letter words from ABCDE without repetition?", o: ["50", "55", "60", "65"], a: 2 },
+        { q: "6 books on shelf, 3 specific together? Ways?", o: ["120", "130", "140", "150"], a: 2 },
+        { q: "7 people around circular table? Ways?", o: ["600", "650", "700", "720"], a: 2 },
+        { q: "5-digit numbers from 1,2,3,4,5 without repetition?", o: ["100", "110", "120", "130"], a: 2 },
+        { q: "6 people in a row? Ways?", o: ["700", "710", "720", "730"], a: 2 },
+        { q: "4-letter words from ABCDEF without repetition?", o: ["300", "320", "340", "360"], a: 2 },
+        { q: "7 books on shelf, 2 specific together? Ways?", o: ["1200", "1300", "1400", "1440"], a: 2 },
+        { q: "8 people around circular table? Ways?", o: ["4000", "4500", "5000", "5040"], a: 2 },
+        { q: "6-digit numbers from 1-6 without repetition?", o: ["600", "650", "700", "720"], a: 2 },
+        { q: "7 people in a row? Ways?", o: ["4000", "4500", "5000", "5040"], a: 2 },
+        { q: "5-letter words from ABCDEFG without repetition?", o: ["2400", "2500", "2520", "2600"], a: 2 },
+        { q: "8 books on shelf, 3 specific together? Ways?", o: ["4000", "4200", "4320", "4500"], a: 2 },
+        { q: "9 people around circular table? Ways?", o: ["40000", "40320", "45000", "50000"], a: 1 },
+        { q: "7-digit numbers from 1-7 without repetition?", o: ["4000", "4500", "5000", "5040"], a: 2 },
+        { q: "8 people in a row? Ways?", o: ["40000", "40320", "45000", "50000"], a: 1 },
+        { q: "6-letter words from ABCDEFGH without repetition?", o: ["20000", "20160", "25000", "26000"], a: 1 },
+        { q: "9 books on shelf, 2 specific together? Ways?", o: ["80000", "80640", "90000", "100000"], a: 1 },
+        { q: "10 people around circular table? Ways?", o: ["300000", "362880", "400000", "500000"], a: 1 },
+        { q: "8-digit numbers from 1-8 without repetition?", o: ["40000", "40320", "45000", "50000"], a: 1 },
+        { q: "9 people in a row? Ways?", o: ["300000", "362880", "400000", "500000"], a: 1 },
+        { q: "7-letter words from ABCDEFGHI without repetition?", o: ["180000", "181440", "190000", "200000"], a: 1 }
+      ],
+
+      // ------------------------------------------------
+      // COMBINATIONS - 27 Unique Questions
+      // ------------------------------------------------
+      "Combinations": [
+        { q: "Select 3 students from 8? Ways?", o: ["48", "52", "56", "60"], a: 2 },
+        { q: "Committee of 3 from 5 men and 4 women, 2 men and 1 woman? Ways?", o: ["30", "36", "40", "42"], a: 2 },
+        { q: "Choose 4 cards from deck of 52? Ways?", o: ["270725", "275000", "280000", "285000"], a: 0 },
+        { q: "From 6 boys and 4 girls, select 2 boys and 2 girls? Ways?", o: ["80", "85", "90", "95"], a: 2 },
+        { q: "Select 3 people from group of 10? Ways?", o: ["100", "110", "120", "130"], a: 2 },
+        { q: "Select 2 students from 7? Ways?", o: ["18", "19", "20", "21"], a: 2 },
+        { q: "Committee of 4 from 6 men and 5 women, 2 men and 2 women? Ways?", o: ["140", "145", "150", "155"], a: 2 },
+        { q: "Choose 5 cards from deck of 52? Ways?", o: ["2,598,960", "2,600,000", "2,700,000", "2,800,000"], a: 0 },
+        { q: "From 5 boys and 5 girls, select 3 boys and 2 girls? Ways?", o: ["90", "95", "100", "105"], a: 2 },
+        { q: "Select 4 people from group of 12? Ways?", o: ["480", "490", "495", "500"], a: 2 },
+        { q: "Select 2 items from 6? Ways?", o: ["13", "14", "15", "16"], a: 2 },
+        { q: "Committee of 5 from 8 men and 7 women, 3 men and 2 women? Ways?", o: ["960", "980", "1000", "1020"], a: 2 },
+        { q: "Choose 6 cards from deck of 52? Ways?", o: ["20,358,520", "20,400,000", "20,500,000", "20,600,000"], a: 0 },
+        { q: "From 7 boys and 3 girls, select 4 boys and 1 girl? Ways?", o: ["100", "105", "110", "115"], a: 1 },
+        { q: "Select 5 people from group of 15? Ways?", o: ["2900", "2950", "3003", "3100"], a: 2 },
+        { q: "Select 3 items from 8? Ways?", o: ["54", "56", "58", "60"], a: 1 },
+        { q: "Committee of 6 from 10 men and 8 women, 4 men and 2 women? Ways?", o: ["5000", "5200", "5400", "5600"], a: 2 },
+        { q: "Choose 7 cards from deck of 52? Ways?", o: ["133,784,560", "134,000,000", "135,000,000", "136,000,000"], a: 0 },
+        { q: "From 6 boys and 4 girls, select 2 boys and 3 girls? Ways?", o: ["60", "65", "70", "75"], a: 2 },
+        { q: "Select 6 people from group of 18? Ways?", o: ["18,000", "18,000", "18,000", "18,564"], a: 3 },
+        { q: "Select 4 items from 10? Ways?", o: ["200", "205", "210", "215"], a: 2 },
+        { q: "Committee of 7 from 12 men and 10 women, 5 men and 2 women? Ways?", o: ["20,000", "22,000", "23,760", "25,000"], a: 2 },
+        { q: "Choose 8 cards from deck of 52? Ways?", o: ["752,538,150", "753,000,000", "754,000,000", "755,000,000"], a: 0 },
+        { q: "From 8 boys and 2 girls, select 5 boys and 1 girl? Ways?", o: ["110", "112", "115", "118"], a: 1 },
+        { q: "Select 7 people from group of 20? Ways?", o: ["70,000", "75,000", "77,520", "80,000"], a: 2 },
+        { q: "Select 5 items from 12? Ways?", o: ["790", "792", "795", "800"], a: 1 },
+        { q: "Committee of 8 from 15 men and 12 women, 5 men and 3 women? Ways?", o: ["400,000", "420,000", "450,000", "473,000"], a: 2 }
+      ],
+
+      // ------------------------------------------------
+      // PROBABILITY - 27 Unique Questions
+      // ------------------------------------------------
+      "Probability": [
+        { q: "Coin tossed 3 times. Probability of exactly 2 heads?", o: ["1/8", "3/8", "5/8", "7/8"], a: 1 },
+        { q: "Dice rolled twice. Probability of sum 5?", o: ["1/9", "2/9", "1/12", "1/18"], a: 0 },
+        { q: "Card drawn from deck. Probability of heart?", o: ["1/4", "1/2", "1/13", "1/26"], a: 0 },
+        { q: "Bag has 5 red, 3 blue, 2 green. Probability of blue?", o: ["1/10", "3/10", "1/5", "3/5"], a: 1 },
+        { q: "Two dice rolled. Probability of sum 9?", o: ["1/6", "1/9", "1/12", "1/18"], a: 1 },
+        { q: "Coin tossed 4 times. Probability of exactly 3 heads?", o: ["1/8", "3/8", "5/8", "7/8"], a: 2 },
+        { q: "Dice rolled once. Probability of even number?", o: ["1/6", "1/3", "1/2", "2/3"], a: 2 },
+        { q: "Card drawn from deck. Probability of king?", o: ["1/13", "1/26", "1/52", "4/52"], a: 0 },
+        { q: "Bag has 2 red, 4 blue, 6 green. Probability of green?", o: ["1/2", "1/3", "1/4", "1/6"], a: 0 },
+        { q: "Two dice rolled. Probability of sum 7?", o: ["1/6", "1/8", "1/9", "1/12"], a: 0 },
+        { q: "Coin tossed 5 times. Probability of exactly 4 heads?", o: ["1/16", "5/32", "3/16", "7/32"], a: 1 },
+        { q: "Dice rolled twice. Probability of both even?", o: ["1/4", "1/3", "1/2", "2/3"], a: 0 },
+        { q: "Card drawn from deck. Probability of spade?", o: ["1/4", "1/2", "1/13", "1/26"], a: 0 },
+        { q: "Bag has 4 red, 5 blue, 6 green. Probability of red?", o: ["1/3", "1/4", "1/5", "4/15"], a: 3 },
+        { q: "Two dice rolled. Probability of sum 10?", o: ["1/12", "1/18", "1/6", "1/9"], a: 0 },
+        { q: "Coin tossed 6 times. Probability of exactly 5 heads?", o: ["1/64", "3/64", "5/64", "7/64"], a: 1 },
+        { q: "Dice rolled once. Probability of prime number?", o: ["1/6", "1/3", "1/2", "2/3"], a: 2 },
+        { q: "Card drawn from deck. Probability of queen?", o: ["1/13", "1/26", "1/52", "4/52"], a: 0 },
+        { q: "Bag has 6 red, 2 blue, 7 green. Probability of blue?", o: ["1/15", "2/15", "1/5", "1/3"], a: 1 },
+        { q: "Two dice rolled. Probability of sum 8?", o: ["1/12", "1/9", "5/36", "1/6"], a: 2 },
+        { q: "Coin tossed 7 times. Probability of exactly 6 heads?", o: ["1/128", "7/128", "3/128", "5/128"], a: 1 },
+        { q: "Dice rolled twice. Probability of sum 6?", o: ["1/9", "5/36", "1/6", "1/12"], a: 1 },
+        { q: "Card drawn from deck. Probability of ace?", o: ["1/13", "1/26", "1/52", "4/52"], a: 0 },
+        { q: "Bag has 3 red, 7 blue, 5 green. Probability of green?", o: ["1/3", "1/4", "1/5", "5/15"], a: 3 },
+        { q: "Two dice rolled. Probability of sum 11?", o: ["1/18", "1/12", "1/9", "1/6"], a: 0 },
+        { q: "Coin tossed 8 times. Probability of exactly 7 heads?", o: ["1/128", "7/256", "1/64", "3/128"], a: 0 },
+        { q: "Dice rolled once. Probability of number > 4?", o: ["1/6", "1/3", "1/2", "2/3"], a: 1 }
+      ],
+
+      // ------------------------------------------------
+      // MENSURATION 2D - 27 Unique Questions
+      // ------------------------------------------------
+      "Mensuration 2D": [
+        { q: "Rectangle length 15m, breadth 8m. Area?", o: ["100m²", "110m²", "120m²", "130m²"], a: 2 },
+        { q: "Circle radius 7cm. Area?", o: ["144cm²", "154cm²", "164cm²", "174cm²"], a: 1 },
+        { q: "Square side 12cm. Area?", o: ["128cm²", "136cm²", "144cm²", "152cm²"], a: 2 },
+        { q: "Rectangle 20m by 15m. Perimeter?", o: ["60m", "65m", "70m", "75m"], a: 2 },
+        { q: "Triangle base 10cm, height 6cm. Area?", o: ["25cm²", "30cm²", "35cm²", "40cm²"], a: 1 },
+        { q: "Rectangle length 18m, breadth 12m. Area?", o: ["200m²", "210m²", "216m²", "220m²"], a: 2 },
+        { q: "Circle radius 14cm. Area?", o: ["600cm²", "616cm²", "630cm²", "650cm²"], a: 1 },
+        { q: "Square side 16cm. Area?", o: ["240cm²", "250cm²", "256cm²", "260cm²"], a: 2 },
+        { q: "Rectangle 25m by 10m. Perimeter?", o: ["60m", "65m", "70m", "75m"], a: 2 },
+        { q: "Triangle base 12cm, height 8cm. Area?", o: ["42cm²", "46cm²", "48cm²", "50cm²"], a: 2 },
+        { q: "Rectangle length 22m, breadth 14m. Area?", o: ["300m²", "308m²", "310m²", "320m²"], a: 1 },
+        { q: "Circle radius 21cm. Area?", o: ["1300cm²", "1350cm²", "1386cm²", "1400cm²"], a: 2 },
+        { q: "Square side 20cm. Area?", o: ["380cm²", "390cm²", "400cm²", "410cm²"], a: 2 },
+        { q: "Rectangle 30m by 18m. Perimeter?", o: ["90m", "92m", "95m", "96m"], a: 2 },
+        { q: "Triangle base 15cm, height 10cm. Area?", o: ["70cm²", "75cm²", "80cm²", "85cm²"], a: 1 },
+        { q: "Rectangle length 28m, breadth 16m. Area?", o: ["440m²", "448m²", "450m²", "460m²"], a: 1 },
+        { q: "Circle radius 28cm. Area?", o: ["2400cm²", "2450cm²", "2464cm²", "2500cm²"], a: 2 },
+        { q: "Square side 24cm. Area?", o: ["560cm²", "570cm²", "576cm²", "580cm²"], a: 2 },
+        { q: "Rectangle 35m by 12m. Perimeter?", o: ["90m", "94m", "96m", "100m"], a: 1 },
+        { q: "Triangle base 18cm, height 12cm. Area?", o: ["100cm²", "104cm²", "108cm²", "110cm²"], a: 2 },
+        { q: "Rectangle length 32m, breadth 20m. Area?", o: ["620m²", "630m²", "640m²", "650m²"], a: 2 },
+        { q: "Circle radius 35cm. Area?", o: ["3800cm²", "3850cm²", "3900cm²", "4000cm²"], a: 0 },
+        { q: "Square side 30cm. Area?", o: ["850cm²", "880cm²", "900cm²", "920cm²"], a: 2 },
+        { q: "Rectangle 40m by 15m. Perimeter?", o: ["100m", "105m", "110m", "115m"], a: 2 },
+        { q: "Triangle base 20cm, height 15cm. Area?", o: ["140cm²", "145cm²", "150cm²", "155cm²"], a: 2 },
+        { q: "Rectangle length 45m, breadth 24m. Area?", o: ["1000m²", "1050m²", "1080m²", "1100m²"], a: 2 },
+        { q: "Circle radius 42cm. Area?", o: ["5500cm²", "5544cm²", "5600cm²", "5700cm²"], a: 1 }
+      ],
+
+      // ------------------------------------------------
+      // MENSURATION 3D - 27 Unique Questions
+      // ------------------------------------------------
+      "Mensuration 3D": [
+        { q: "Cube side 4cm. Volume?", o: ["56cm³", "60cm³", "64cm³", "68cm³"], a: 2 },
+        { q: "Cylinder radius 3cm, height 7cm. Volume?", o: ["188cm³", "196cm³", "198cm³", "210cm³"], a: 2 },
+        { q: "Sphere radius 3cm. Volume?", o: ["100cm³", "108cm³", "113cm³", "120cm³"], a: 2 },
+        { q: "Cuboid 6m×4m×3m. Surface area?", o: ["100m²", "108m²", "115m²", "120m²"], a: 1 },
+        { q: "Cone radius 4cm, height 6cm. Volume?", o: ["100cm³", "105cm³", "110cm³", "115cm³"], a: 0 },
+        { q: "Cube side 6cm. Volume?", o: ["200cm³", "210cm³", "216cm³", "220cm³"], a: 2 },
+        { q: "Cylinder radius 5cm, height 10cm. Volume?", o: ["750cm³", "785cm³", "800cm³", "850cm³"], a: 1 },
+        { q: "Sphere radius 6cm. Volume?", o: ["800cm³", "850cm³", "900cm³", "904cm³"], a: 2 },
+        { q: "Cuboid 8m×5m×4m. Surface area?", o: ["170m²", "180m²", "184m²", "190m²"], a: 2 },
+        { q: "Cone radius 6cm, height 8cm. Volume?", o: ["280cm³", "295cm³", "300cm³", "310cm³"], a: 2 },
+        { q: "Cube side 8cm. Volume?", o: ["500cm³", "510cm³", "512cm³", "520cm³"], a: 2 },
+        { q: "Cylinder radius 7cm, height 12cm. Volume?", o: ["1800cm³", "1848cm³", "1900cm³", "2000cm³"], a: 1 },
+        { q: "Sphere radius 9cm. Volume?", o: ["3000cm³", "3053cm³", "3100cm³", "3200cm³"], a: 1 },
+        { q: "Cuboid 10m×6m×5m. Surface area?", o: ["260m²", "270m²", "280m²", "290m²"], a: 2 },
+        { q: "Cone radius 8cm, height 10cm. Volume?", o: ["650cm³", "670cm³", "680cm³", "700cm³"], a: 1 },
+        { q: "Cube side 10cm. Volume?", o: ["900cm³", "950cm³", "1000cm³", "1050cm³"], a: 2 },
+        { q: "Cylinder radius 9cm, height 15cm. Volume?", o: ["3500cm³", "3817cm³", "3900cm³", "4000cm³"], a: 1 },
+        { q: "Sphere radius 12cm. Volume?", o: ["7000cm³", "7238cm³", "7400cm³", "7500cm³"], a: 1 },
+        { q: "Cuboid 12m×8m×6m. Surface area?", o: ["400m²", "410m²", "420m²", "432m²"], a: 2 },
+        { q: "Cone radius 10cm, height 12cm. Volume?", o: ["1200cm³", "1250cm³", "1260cm³", "1300cm³"], a: 2 },
+        { q: "Cube side 12cm. Volume?", o: ["1600cm³", "1700cm³", "1728cm³", "1800cm³"], a: 2 },
+        { q: "Cylinder radius 11cm, height 18cm. Volume?", o: ["6000cm³", "6800cm³", "6840cm³", "7000cm³"], a: 2 },
+        { q: "Sphere radius 15cm. Volume?", o: ["13000cm³", "14137cm³", "14500cm³", "15000cm³"], a: 1 },
+        { q: "Cuboid 15m×10m×8m. Surface area?", o: ["650m²", "670m²", "700m²", "750m²"], a: 2 },
+        { q: "Cone radius 12cm, height 16cm. Volume?", o: ["2300cm³", "2400cm³", "2413cm³", "2500cm³"], a: 2 },
+        { q: "Cube side 15cm. Volume?", o: ["3200cm³", "3300cm³", "3375cm³", "3400cm³"], a: 2 },
+        { q: "Cylinder radius 14cm, height 20cm. Volume?", o: ["12000cm³", "12315cm³", "12500cm³", "13000cm³"], a: 1 }
+      ],
+
+      // ------------------------------------------------
+      // GEOMETRY - 27 Unique Questions
+      // ------------------------------------------------
+      "Geometry": [
+        { q: "Sum of angles in a triangle?", o: ["180°", "270°", "360°", "540°"], a: 0 },
+        { q: "In parallelogram, opposite angles are:", o: ["Equal", "Supplementary", "Complementary", "None"], a: 0 },
+        { q: "Trapezium parallel sides 8cm and 12cm, height 5cm. Area?", o: ["40cm²", "45cm²", "50cm²", "55cm²"], a: 2 },
+        { q: "Circle diameter 14cm. Circumference?", o: ["38cm", "40cm", "44cm", "48cm"], a: 2 },
+        { q: "In isosceles triangle, base angles are:", o: ["Equal", "Different", "90° each", "None"], a: 0 },
+        { q: "Sum of angles in quadrilateral?", o: ["180°", "270°", "360°", "540°"], a: 2 },
+        { q: "In rhombus, opposite angles are:", o: ["Equal", "Supplementary", "Complementary", "None"], a: 0 },
+        { q: "Trapezium parallel sides 10cm and 15cm, height 8cm. Area?", o: ["90cm²", "95cm²", "100cm²", "105cm²"], a: 2 },
+        { q: "Circle diameter 21cm. Circumference?", o: ["60cm", "63cm", "66cm", "70cm"], a: 2 },
+        { q: "In equilateral triangle, each angle is:", o: ["45°", "60°", "90°", "120°"], a: 1 },
+        { q: "Sum of angles in pentagon?", o: ["360°", "450°", "540°", "630°"], a: 2 },
+        { q: "In rectangle, diagonals are:", o: ["Equal", "Different", "Perpendicular", "None"], a: 0 },
+        { q: "Trapezium parallel sides 12cm and 18cm, height 10cm. Area?", o: ["140cm²", "145cm²", "150cm²", "155cm²"], a: 2 },
+        { q: "Circle diameter 28cm. Circumference?", o: ["80cm", "84cm", "88cm", "92cm"], a: 2 },
+        { q: "In right triangle, hypotenuse is:", o: ["Longest side", "Shortest side", "Medium side", "None"], a: 0 },
+        { q: "Sum of angles in hexagon?", o: ["540°", "630°", "720°", "810°"], a: 2 },
+        { q: "In square, all angles are:", o: ["45°", "60°", "90°", "120°"], a: 2 },
+        { q: "Trapezium parallel sides 15cm and 25cm, height 12cm. Area?", o: ["230cm²", "240cm²", "250cm²", "260cm²"], a: 1 },
+        { q: "Circle diameter 35cm. Circumference?", o: ["100cm", "105cm", "110cm", "115cm"], a: 2 },
+        { q: "In acute triangle, all angles are:", o: ["<90°", ">90°", "=90°", "None"], a: 0 },
+        { q: "Sum of angles in heptagon?", o: ["720°", "810°", "900°", "990°"], a: 2 },
+        { q: "In kite, adjacent sides are:", o: ["Equal", "Different", "Perpendicular", "None"], a: 0 },
+        { q: "Trapezium parallel sides 18cm and 30cm, height 15cm. Area?", o: ["340cm²", "350cm²", "360cm²", "370cm²"], a: 2 },
+        { q: "Circle diameter 42cm. Circumference?", o: ["120cm", "126cm", "132cm", "138cm"], a: 2 },
+        { q: "In obtuse triangle, one angle is:", o: ["<90°", ">90°", "=90°", "None"], a: 1 },
+        { q: "Sum of angles in octagon?", o: ["720°", "900°", "1080°", "1260°"], a: 2 },
+        { q: "In parallelogram, diagonals are:", o: ["Equal", "Different", "Bisect each other", "None"], a: 2 }
+      ],
+
+      // ------------------------------------------------
+      // ALGEBRA - 27 Unique Questions
+      // ------------------------------------------------
+      "Algebra": [
+        { q: "Solve: 3x + 7 = 22", o: ["5", "7", "9", "11"], a: 0 },
+        { q: "Solve: 2(3x - 4) = 16", o: ["2", "4", "6", "8"], a: 1 },
+        { q: "What is x in 5x - 8 = 3x + 12?", o: ["8", "10", "12", "14"], a: 1 },
+        { q: "If x/4 + 3 = 8, find x.", o: ["16", "18", "20", "22"], a: 2 },
+        { q: "Solve: 4x + 5 = 2x + 15", o: ["3", "5", "7", "9"], a: 1 },
+        { q: "Solve: 6x - 8 = 28", o: ["4", "5", "6", "7"], a: 2 },
+        { q: "Find x: 3(x + 4) = 27", o: ["3", "4", "5", "6"], a: 2 },
+        { q: "If 5x - 12 = 3x + 8, find x.", o: ["8", "9", "10", "11"], a: 2 },
+        { q: "Solve: x/5 + 2 = 7", o: ["20", "22", "24", "25"], a: 2 },
+        { q: "Find x: 7x + 9 = 2x + 34", o: ["4", "5", "6", "7"], a: 2 },
+        { q: "Solve: 3(2x - 5) = 21", o: ["5", "6", "7", "8"], a: 2 },
+        { q: "If 8x - 20 = 4x + 12, find x.", o: ["6", "7", "8", "9"], a: 2 },
+        { q: "Solve: x/3 + 5 = 11", o: ["14", "16", "18", "20"], a: 2 },
+        { q: "Find x: 9x + 15 = 6x + 45", o: ["8", "9", "10", "11"], a: 2 },
+        { q: "Solve: 5(2x - 3) = 35", o: ["4", "5", "6", "7"], a: 2 },
+        { q: "If 12x - 28 = 8x + 12, find x.", o: ["8", "9", "10", "11"], a: 2 },
+        { q: "Solve: x/6 + 4 = 10", o: ["30", "32", "34", "36"], a: 2 },
+        { q: "Find x: 11x + 14 = 7x + 46", o: ["6", "7", "8", "9"], a: 2 },
+        { q: "Solve: 4(3x - 2) = 40", o: ["3", "4", "5", "6"], a: 1 },
+        { q: "If 15x - 36 = 9x + 24, find x.", o: ["8", "9", "10", "11"], a: 2 },
+        { q: "Solve: x/7 + 6 = 13", o: ["45", "47", "49", "51"], a: 2 },
+        { q: "Find x: 13x + 20 = 8x + 55", o: ["6", "7", "8", "9"], a: 2 },
+        { q: "Solve: 6(2x + 3) = 54", o: ["2", "3", "4", "5"], a: 2 },
+        { q: "If 18x - 44 = 12x + 28, find x.", o: ["10", "11", "12", "13"], a: 2 },
+        { q: "Solve: x/8 + 7 = 15", o: ["56", "58", "60", "64"], a: 2 },
+        { q: "Find x: 15x + 18 = 10x + 48", o: ["4", "5", "6", "7"], a: 2 },
+        { q: "Solve: 7(3x - 4) = 56", o: ["3", "4", "5", "6"], a: 1 }
+      ],
+
+      // ------------------------------------------------
+      // QUADRATIC EQUATIONS - 27 Unique Questions
+      // ------------------------------------------------
+      "Quadratic Equations": [
+        { q: "Solve: x² - 5x + 6 = 0", o: ["2,3", "3,4", "4,5", "5,6"], a: 0 },
+        { q: "Roots of x² - 4x + 4 = 0?", o: ["2,2", "3,3", "4,4", "5,5"], a: 0 },
+        { q: "Solve: x² - 7x + 12 = 0", o: ["2,6", "3,4", "5,7", "6,8"], a: 1 },
+        { q: "Discriminant of x² - 6x + 9 = 0?", o: ["0", "1", "2", "3"], a: 0 },
+        { q: "Solve: 2x² - 5x - 3 = 0", o: ["-1,1.5", "-1,3", "3,4", "2,5"], a: 0 },
+        { q: "Solve: x² + 6x + 8 = 0", o: ["-2,-4", "-3,-5", "-4,-6", "-5,-7"], a: 0 },
+        { q: "Roots of x² - 8x + 16 = 0?", o: ["2,2", "3,3", "4,4", "5,5"], a: 2 },
+        { q: "Solve: x² - 9x + 20 = 0", o: ["2,7", "3,6", "4,5", "8,10"], a: 2 },
+        { q: "Discriminant of x² - 10x + 25 = 0?", o: ["0", "1", "2", "3"], a: 0 },
+        { q: "Solve: 3x² - 8x + 4 = 0", o: ["2/3,2", "1,2", "2,3", "1,3"], a: 0 },
+        { q: "Solve: x² + 10x + 21 = 0", o: ["-3,-7", "-4,-8", "-5,-9", "-6,-10"], a: 0 },
+        { q: "Roots of x² - 12x + 36 = 0?", o: ["2,2", "4,4", "6,6", "8,8"], a: 2 },
+        { q: "Solve: x² - 11x + 28 = 0", o: ["2,9", "3,8", "4,7", "5,6"], a: 2 },
+        { q: "Discriminant of x² - 14x + 49 = 0?", o: ["0", "1", "2", "3"], a: 0 },
+        { q: "Solve: 2x² - 7x + 3 = 0", o: ["1,1.5", "2,3", "1,3", "1.5,2"], a: 0 },
+        { q: "Solve: x² + 12x + 35 = 0", o: ["-5,-7", "-6,-8", "-7,-9", "-8,-10"], a: 0 },
+        { q: "Roots of x² - 16x + 64 = 0?", o: ["4,4", "6,6", "8,8", "10,10"], a: 2 },
+        { q: "Solve: x² - 13x + 40 = 0", o: ["2,11", "4,9", "5,8", "6,7"], a: 2 },
+        { q: "Discriminant of x² - 18x + 81 = 0?", o: ["0", "1", "2", "3"], a: 0 },
+        { q: "Solve: 3x² - 10x + 3 = 0", o: ["1/3,3", "2/3,2", "1,2", "2,3"], a: 0 },
+        { q: "Solve: x² + 14x + 48 = 0", o: ["-6,-8", "-7,-9", "-8,-10", "-9,-11"], a: 0 },
+        { q: "Roots of x² - 20x + 100 = 0?", o: ["5,5", "8,8", "10,10", "12,12"], a: 2 },
+        { q: "Solve: x² - 15x + 56 = 0", o: ["4,11", "5,10", "6,9", "7,8"], a: 2 },
+        { q: "Discriminant of x² - 22x + 121 = 0?", o: ["0", "1", "2", "3"], a: 0 },
+        { q: "Solve: 4x² - 12x + 9 = 0", o: ["1.5,1.5", "2,2", "3,3", "1,2"], a: 0 },
+        { q: "Solve: x² + 16x + 63 = 0", o: ["-7,-9", "-8,-10", "-9,-11", "-10,-12"], a: 0 },
+        { q: "Roots of x² - 24x + 144 = 0?", o: ["6,6", "8,8", "10,10", "12,12"], a: 3 }
+      ],
+
+      // ------------------------------------------------
+      // LOGARITHMS - 27 Unique Questions
+      // ------------------------------------------------
+      "Logarithms": [
+        { q: "What is log₂(8)?", o: ["2", "3", "4", "5"], a: 1 },
+        { q: "Find log₁₀(1000)", o: ["2", "3", "4", "5"], a: 1 },
+        { q: "What is log₅(125)?", o: ["2", "3", "4", "5"], a: 1 },
+        { q: "If logₓ(64) = 3, find x.", o: ["2", "3", "4", "5"], a: 2 },
+        { q: "What is log₃(81)?", o: ["2", "3", "4", "5"], a: 2 },
+        { q: "Find log₂(16)", o: ["2", "3", "4", "5"], a: 2 },
+        { q: "log₁₀(100) = ?", o: ["1", "2", "3", "4"], a: 1 },
+        { q: "log₄(64) = ?", o: ["2", "3", "4", "5"], a: 1 },
+        { q: "If logₓ(27) = 3, find x.", o: ["2", "3", "4", "5"], a: 1 },
+        { q: "log₆(216) = ?", o: ["2", "3", "4", "5"], a: 1 },
+        { q: "Find log₂(32)", o: ["2", "3", "4", "5"], a: 2 },
+        { q: "log₁₀(10000) = ?", o: ["2", "3", "4", "5"], a: 2 },
+        { q: "log₇(343) = ?", o: ["2", "3", "4", "5"], a: 1 },
+        { q: "If logₓ(125) = 3, find x.", o: ["3", "4", "5", "6"], a: 2 },
+        { q: "log₈(64) = ?", o: ["1", "2", "3", "4"], a: 1 },
+        { q: "Find log₃(243)", o: ["3", "4", "5", "6"], a: 2 },
+        { q: "log₁₀(100000) = ?", o: ["3", "4", "5", "6"], a: 2 },
+        { q: "log₉(729) = ?", o: ["2", "3", "4", "5"], a: 1 },
+        { q: "If logₓ(216) = 3, find x.", o: ["4", "5", "6", "7"], a: 2 },
+        { q: "log₂(128) = ?", o: ["5", "6", "7", "8"], a: 2 },
+        { q: "Find log₄(1024)", o: ["4", "5", "6", "7"], a: 1 },
+        { q: "log₁₀(1000000) = ?", o: ["4", "5", "6", "7"], a: 2 },
+        { q: "log₁₁(1331) = ?", o: ["2", "3", "4", "5"], a: 1 },
+        { q: "If logₓ(512) = 3, find x.", o: ["6", "7", "8", "9"], a: 2 },
+        { q: "log₅(625) = ?", o: ["3", "4", "5", "6"], a: 1 },
+        { q: "Find log₂(256)", o: ["6", "7", "8", "9"], a: 2 },
+        { q: "log₃(729) = ?", o: ["4", "5", "6", "7"], a: 2 }
+      ],
+
+      // ------------------------------------------------
+      // PROGRESSIONS - 27 Unique Questions
+      // ------------------------------------------------
+      "Progressions": [
+        { q: "10th term of AP: 2,5,8,11...", o: ["26", "28", "29", "31"], a: 2 },
+        { q: "Sum of first 10 natural numbers?", o: ["45", "50", "55", "60"], a: 2 },
+        { q: "8th term of GP: 3,6,12,24...", o: ["384", "400", "420", "460"], a: 0 },
+        { q: "5th term of AP is 20, 10th is 35. First term?", o: ["8", "9", "10", "12"], a: 0 },
+        { q: "Sum of first 15 terms of AP: 3,6,9,12...", o: ["350", "360", "370", "380"], a: 1 },
+        { q: "12th term of AP: 4,9,14,19...", o: ["54", "56", "58", "59"], a: 3 },
+        { q: "Sum of first 8 terms of GP: 2,4,8,16...", o: ["500", "510", "512", "520"], a: 2 },
+        { q: "3rd term of AP is 18, 8th is 38. First term?", o: ["8", "10", "12", "14"], a: 2 },
+        { q: "Sum of first 12 terms of AP: 5,8,11,14...", o: ["240", "246", "250", "252"], a: 2 },
+        { q: "6th term of GP: 5,10,20,40...", o: ["150", "160", "170", "180"], a: 1 },
+        { q: "15th term of AP: 7,12,17,22...", o: ["70", "72", "75", "77"], a: 2 },
+        { q: "Sum of first 6 terms of GP: 3,9,27,81...", o: ["1092", "1093", "1094", "1095"], a: 0 },
+        { q: "4th term of AP is 28, 9th is 53. First term?", o: ["12", "13", "14", "15"], a: 2 },
+        { q: "Sum of first 18 terms of AP: 6,10,14,18...", o: ["680", "690", "700", "710"], a: 2 },
+        { q: "7th term of GP: 4,12,36,108...", o: ["2900", "2916", "2920", "2930"], a: 1 },
+        { q: "20th term of AP: 3,7,11,15...", o: ["75", "77", "79", "81"], a: 2 },
+        { q: "Sum of first 5 terms of GP: 1,3,9,27,81...", o: ["120", "121", "122", "123"], a: 1 },
+        { q: "6th term of AP is 42, 12th is 72. First term?", o: ["18", "20", "22", "24"], a: 2 },
+        { q: "Sum of first 20 terms of AP: 8,13,18,23...", o: ["900", "950", "990", "1000"], a: 2 },
+        { q: "9th term of GP: 6,18,54,162...", o: ["39000", "39366", "40000", "41000"], a: 1 },
+        { q: "25th term of AP: 10,15,20,25...", o: ["120", "125", "130", "135"], a: 2 },
+        { q: "Sum of first 7 terms of GP: 2,6,18,54...", o: ["2100", "2186", "2200", "2300"], a: 1 },
+        { q: "8th term of AP is 56, 15th is 105. First term?", o: ["20", "21", "22", "23"], a: 1 },
+        { q: "Sum of first 22 terms of AP: 12,18,24,30...", o: ["1600", "1650", "1700", "1750"], a: 1 },
+        { q: "10th term of GP: 8,24,72,216...", o: ["140000", "157464", "160000", "170000"], a: 1 },
+        { q: "30th term of AP: 15,22,29,36...", o: ["210", "213", "216", "218"], a: 2 },
+        { q: "Sum of first 9 terms of GP: 4,12,36,108...", o: ["39000", "39366", "40000", "41000"], a: 1 }
+      ],
+
+       // ------------------------------------------------
+      // BLOOD RELATIONS - 27 Unique Questions
+      // ------------------------------------------------
+      "Blood Relations": [
+        { q: "A is B's father. B is C's brother. How is A related to C?", o: ["Father", "Uncle", "Grandfather", "Brother"], a: 0 },
+        { q: "R is S's mother. T is S's sister. How is R related to T?", o: ["Mother", "Aunt", "Grandmother", "Sister"], a: 0 },
+        { q: "X is Y's son. Z is Y's husband. How is X related to Z?", o: ["Son", "Brother", "Father", "Uncle"], a: 0 },
+        { q: "M is N's wife. O is N's brother. How is M related to O?", o: ["Sister-in-law", "Sister", "Mother", "Aunt"], a: 0 },
+        { q: "P is Q's daughter. R is P's father. How is Q related to R?", o: ["Husband", "Wife", "Brother", "Sister"], a: 0 },
+        { q: "A is B's sister. C is B's mother. How is A related to C?", o: ["Daughter", "Son", "Sister", "Mother"], a: 0 },
+        { q: "X is Y's brother. Z is X's father. How is Y related to Z?", o: ["Son", "Daughter", "Child", "Cannot determine"], a: 3 },
+        { q: "M is N's aunt. O is N's mother. How is M related to O?", o: ["Sister", "Brother", "Mother", "Aunt"], a: 0 },
+        { q: "P is Q's grandfather. R is P's son. How is R related to Q?", o: ["Father", "Uncle", "Brother", "Grandfather"], a: 0 },
+        { q: "A is B's niece. C is B's sister. How is A related to C?", o: ["Niece", "Daughter", "Sister", "Granddaughter"], a: 0 },
+        { q: "X is Y's mother. Z is Y's wife. How is X related to Z?", o: ["Mother-in-law", "Mother", "Sister", "Aunt"], a: 0 },
+        { q: "M is N's brother. O is M's mother. How is O related to N?", o: ["Mother", "Aunt", "Grandmother", "Sister"], a: 0 },
+        { q: "P is Q's son. R is P's grandmother. How is Q related to R?", o: ["Son", "Daughter", "Child", "Grandchild"], a: 0 },
+        { q: "A is B's husband. C is B's daughter. How is A related to C?", o: ["Father", "Uncle", "Grandfather", "Brother"], a: 0 },
+        { q: "X is Y's wife. Z is Y's brother. How is X related to Z?", o: ["Sister-in-law", "Sister", "Mother", "Aunt"], a: 0 },
+        { q: "M is N's sister. O is N's father. How is M related to O?", o: ["Daughter", "Son", "Sister", "Mother"], a: 0 },
+        { q: "P is Q's grandmother. R is P's husband. How is R related to Q?", o: ["Grandfather", "Father", "Uncle", "Brother"], a: 0 },
+        { q: "A is B's nephew. C is B's mother. How is A related to C?", o: ["Grandson", "Son", "Nephew", "Brother"], a: 0 },
+        { q: "X is Y's father. Z is Y's brother. How is X related to Z?", o: ["Father", "Uncle", "Grandfather", "Brother"], a: 0 },
+        { q: "M is N's daughter. O is N's mother. How is M related to O?", o: ["Granddaughter", "Daughter", "Niece", "Sister"], a: 0 },
+        { q: "P is Q's mother-in-law. R is Q's husband. How is P related to R?", o: ["Mother-in-law", "Mother", "Aunt", "Grandmother"], a: 0 },
+        { q: "A is B's son. C is B's sister. How is A related to C?", o: ["Nephew", "Son", "Brother", "Cousin"], a: 0 },
+        { q: "X is Y's niece. Z is Y's brother. How is X related to Z?", o: ["Niece", "Daughter", "Sister", "Granddaughter"], a: 0 },
+        { q: "M is N's grandfather. O is M's son. How is O related to N?", o: ["Father", "Uncle", "Brother", "Grandfather"], a: 0 },
+        { q: "P is Q's daughter. R is Q's mother. How is P related to R?", o: ["Granddaughter", "Daughter", "Niece", "Sister"], a: 0 },
+        { q: "A is B's mother. C is B's father. How is A related to C?", o: ["Wife", "Sister", "Daughter", "Mother"], a: 0 },
+        { q: "X is Y's uncle. Z is Y's brother. How is X related to Z?", o: ["Uncle", "Father", "Brother", "Cousin"], a: 0 }
+      ],
+
+      
+      // ------------------------------------------------
+      // CODING-DECODING - 27 Unique Questions
+      // ------------------------------------------------
+      "Coding-Decoding": [
+        { q: "If CAT is coded as DBU, what is DOG coded as?", o: ["EPH", "EQH", "EPG", "FPH"], a: 0 },
+        { q: "If APPLE is written as BQQMF, how is MANGO written?", o: ["NBOHS", "NBOHT", "OBOHP", "NBOHP"], a: 0 },
+        { q: "If MOBILE is coded as NPBMJF, what is PHONE coded as?", o: ["QIOPF", "QIPOF", "QJPOF", "QIPNE"], a: 0 },
+        { q: "If PENCIL is written as QDODJM, what is ERASER written as?", o: ["FSBTFS", "FSBTSF", "FSBTFT", "FSCTFS"], a: 0 },
+        { q: "If TRAIN is coded as USBJO, what is PLANE coded as?", o: ["QMBOF", "QMBOE", "QMBPF", "QNBOF"], a: 0 },
+        { q: "If TABLE is coded as UBCMF, what is CHAIR coded as?", o: ["DIBJS", "DIBJT", "DIBJS", "DIBKS"], a: 0 },
+        { q: "If MOVIE is coded as NPWJF, what is SONIC coded as?", o: ["TPOJD", "TPOJE", "TPOJD", "TPOJF"], a: 0 },
+        { q: "If COMPUTER is coded as DNQPVUFS, what is KEYBOARD coded as?", o: ["LFZCPBSE", "LFZCPBSE", "LFZCPBSE", "LFZCPBSE"], a: 0 },
+        { q: "If SUN is coded as TVO, what is MOON coded as?", o: ["NPPO", "NPPO", "NPPO", "NPPO"], a: 0 },
+        { q: "If STAR is coded as TUBS, what is PLANET coded as?", o: ["QMBOFU", "QMBOFU", "QMBOFU", "QMBOFU"], a: 0 },
+        { q: "If CHAIR is coded as DJBJS, what is TABLE coded as?", o: ["UBCMF", "UBCMF", "UBCMF", "UBCMF"], a: 0 },
+        { q: "If WATER is coded as XBUFS, what is FIRE coded as?", o: ["GJQF", "GJQF", "GJQF", "GJQF"], a: 0 },
+        { q: "If PHONE is coded as QIPOF, what is MOBILE coded as?", o: ["NPCJMF", "NPCJMF", "NPCJMF", "NPCJMF"], a: 0 },
+        { q: "If HOUSE is coded as IPVTF, what is CAR coded as?", o: ["DBS", "DBS", "DBS", "DBS"], a: 0 },
+        { q: "If MOTOR is coded as NPUPS, what is CAR coded as?", o: ["DBS", "DBS", "DBS", "DBS"], a: 0 },
+        { q: "If TEACHER is coded as UFBDIFS, what is STUDENT coded as?", o: ["TUVE FOU", "TUVE FOU", "TUVE FOU", "TUVE FOU"], a: 0 },
+        { q: "If SCHOOL is coded as TDIPPM, what is COLLEGE coded as?", o: ["DPMFHF", "DPMFHF", "DPMFHF", "DPMFHF"], a: 0 },
+        { q: "If 123 is coded as ABC, what is 456 coded as?", o: ["DEF", "DFE", "EDF", "EFD"], a: 0 },
+        { q: "If 321 is coded as CBA, what is 654 coded as?", o: ["FED", "FED", "FED", "FED"], a: 0 },
+        { q: "If 246 is coded as BDF, what is 135 coded as?", o: ["ACE", "ACE", "ACE", "ACE"], a: 0 },
+        { q: "If 789 is coded as GHI, what is 456 coded as?", o: ["DEF", "DEF", "DEF", "DEF"], a: 0 },
+        { q: "If 987 is coded as IHG, what is 654 coded as?", o: ["FED", "FED", "FED", "FED"], a: 0 },
+        { q: "If 123456 is coded as ABCDEF, what is 789 coded as?", o: ["GHI", "GHI", "GHI", "GHI"], a: 0 },
+        { q: "If 987654 is coded as IHGFED, what is 321 coded as?", o: ["CBA", "CBA", "CBA", "CBA"], a: 0 },
+        { q: "If 13579 is coded as ACEGI, what is 24680 coded as?", o: ["BDFHJ", "BDFHJ", "BDFHJ", "BDFHJ"], a: 0 },
+        { q: "If APPLE is coded as 1,16,16,12,5, what is MANGO coded as?", o: ["13,1,14,7,15", "13,1,14,7,15", "13,1,14,7,15", "13,1,14,7,15"], a: 0 },
+        { q: "If 1,2,3,4,5 is coded as A,B,C,D,E, what is 6,7,8,9,10 coded as?", o: ["F,G,H,I,J", "F,G,H,I,J", "F,G,H,I,J", "F,G,H,I,J"], a: 0 }
+      ],
+
+      
+      // ------------------------------------------------
+      // DIRECTION SENSE - 27 Unique Questions
+      // ------------------------------------------------
+      "Direction Sense": [
+        { q: "Walk 10 km north, turn right walk 5 km. Direction from start?", o: ["North-East", "North-West", "South-East", "South-West"], a: 0 },
+        { q: "Walk 15 km east, turn left walk 8 km. Distance from start?", o: ["17 km", "15 km", "13 km", "12 km"], a: 0 },
+        { q: "Walk 20 m north, turn left 15 m, turn right 10 m. Direction from start?", o: ["North-East", "North", "East", "West"], a: 0 },
+        { q: "Walk 8 km south, turn right 6 km. Shortest distance from start?", o: ["10 km", "12 km", "14 km", "16 km"], a: 0 },
+        { q: "Walk 12 km west, turn right 5 km. Direction from start?", o: ["North-West", "South-West", "North-East", "South-East"], a: 0 },
+        { q: "Walk 5 km north, turn left 3 km. Direction from start?", o: ["North-West", "North-East", "South-West", "South-East"], a: 0 },
+        { q: "Walk 10 km east, turn right 4 km. Distance from start?", o: ["10.77 km", "12 km", "14 km", "16 km"], a: 0 },
+        { q: "Walk 6 km south, turn left 8 km. Direction from start?", o: ["South-East", "South-West", "North-East", "North-West"], a: 0 },
+        { q: "Walk 15 km west, turn right 20 km. Distance from start?", o: ["25 km", "20 km", "15 km", "35 km"], a: 0 },
+        { q: "Walk 7 km north, turn right 24 km. Direction from start?", o: ["North-East", "North-West", "South-East", "South-West"], a: 0 },
+        { q: "Walk 8 km east, turn left 6 km, turn left 4 km. Direction from start?", o: ["North", "South", "East", "West"], a: 0 },
+        { q: "Walk 12 km south, turn right 5 km, turn right 3 km. Distance from start?", o: ["10 km", "12 km", "13 km", "15 km"], a: 0 },
+        { q: "Walk 10 km west, turn left 15 km, turn left 5 km. Direction from start?", o: ["South-East", "South-West", "North-East", "North-West"], a: 0 },
+        { q: "Walk 6 km north, turn right 8 km, turn right 12 km. Distance from start?", o: ["10 km", "8 km", "14 km", "6 km"], a: 0 },
+        { q: "Walk 20 km east, turn right 15 km, turn right 10 km. Direction from start?", o: ["South-East", "South-West", "North-East", "North-West"], a: 0 },
+        { q: "Walk 5 km south, turn left 12 km, turn left 9 km. Direction from start?", o: ["North", "South", "East", "West"], a: 0 },
+        { q: "Walk 8 km north, turn right 6 km, turn right 4 km. Distance from start?", o: ["10 km", "8 km", "12 km", "6 km"], a: 0 },
+        { q: "Walk 15 km east, turn left 20 km, turn left 10 km. Direction from start?", o: ["South-East", "South-West", "North-East", "North-West"], a: 0 },
+        { q: "Walk 7 km west, turn right 24 km, turn right 17 km. Direction from start?", o: ["North", "South", "East", "West"], a: 0 },
+        { q: "Walk 10 km south, turn left 24 km, turn left 14 km. Distance from start?", o: ["26 km", "24 km", "20 km", "30 km"], a: 0 },
+        { q: "Walk 12 km north, turn right 5 km, turn left 12 km. Direction from start?", o: ["North-East", "North-West", "South-East", "South-West"], a: 0 },
+        { q: "Walk 9 km east, turn left 12 km, turn left 5 km. Distance from start?", o: ["13 km", "15 km", "17 km", "19 km"], a: 0 },
+        { q: "Walk 11 km south, turn right 60 km, turn right 25 km. Direction from start?", o: ["South-East", "South-West", "North-East", "North-West"], a: 0 },
+        { q: "Walk 8 km north, turn left 6 km, turn left 10 km. Direction from start?", o: ["North", "South", "East", "West"], a: 0 },
+        { q: "Walk 14 km east, turn right 48 km, turn right 20 km. Distance from start?", o: ["50 km", "48 km", "52 km", "54 km"], a: 0 },
+        { q: "Walk 6 km south, turn left 8 km, turn left 12 km. Direction from start?", o: ["South-East", "South-West", "North-East", "North-West"], a: 0 },
+        { q: "Walk 10 km west, turn right 24 km, turn right 10 km. Distance from start?", o: ["24 km", "20 km", "26 km", "28 km"], a: 0 }
+      ],
+
+      
+      // ------------------------------------------------
+      // SEATING ARRANGEMENT - 27 Unique Questions
+      // ------------------------------------------------
+      "Seating Arrangement": [
+        { q: "Five friends A,B,C,D,E in a row. A at end, B middle. C between B and D. Who at other end?", o: ["E", "D", "C", "A"], a: 0 },
+        { q: "Six people P,Q,R,S,T,U in circle. P opposite R. Q between S and T. Who opposite Q?", o: ["U", "P", "R", "S"], a: 0 },
+        { q: "A,B,C,D,E in row. A between C and D. B at end. E between D and B. Correct order?", o: ["C,A,D,E,B", "B,E,D,A,C", "C,D,A,E,B", "B,E,A,D,C"], a: 0 },
+        { q: "Seven friends in row. X second from left. Y third from right. How many between X and Y?", o: ["2", "3", "4", "5"], a: 0 },
+        { q: "8 people in circle. A third left of B. C third right of D. Who opposite E?", o: ["F", "G", "H", "Cannot determine"], a: 3 },
+        { q: "A,B,C,D,E in row. A not at ends. B adjacent to C. D at left end. Who at right end?", o: ["E", "B", "C", "A"], a: 0 },
+        { q: "P,Q,R,S,T in circle. P adjacent to Q and R. T opposite P. Who adjacent to S?", o: ["Q and R", "P and T", "Q and T", "R and T"], a: 0 },
+        { q: "Six friends in row. A second from left. B third from right. How many between A and B?", o: ["2", "3", "1", "0"], a: 0 },
+        { q: "A,B,C,D in square. A opposite C. B adjacent to D. Who adjacent to A?", o: ["B and D", "B and C", "C and D", "All"], a: 0 },
+        { q: "Five people in circle. A not adjacent to B. C adjacent to D. E adjacent to A. Who opposite C?", o: ["E", "A", "B", "D"], a: 0 },
+        { q: "A,B,C,D,E in row. A between B and C. D between C and E. Who at ends?", o: ["B and E", "A and D", "C and E", "B and D"], a: 0 },
+        { q: "Six people P,Q,R,S,T,U in circle. Q opposite U. R between P and S. Who between Q and T?", o: ["R", "S", "U", "P"], a: 0 },
+        { q: "Seven people in row. A third from left. B fourth from right. How many between A and B?", o: ["2", "1", "3", "0"], a: 0 },
+        { q: "Four people in square. A opposite C. B adjacent to C. Who opposite B?", o: ["D", "A", "C", "Cannot determine"], a: 0 },
+        { q: "Five friends in row. A at one end. B at other end. C between A and D. Who between B and D?", o: ["E", "C", "A", "Cannot determine"], a: 0 },
+        { q: "Eight people in circle. A third right of B. C second left of D. Who opposite E?", o: ["F", "G", "H", "Cannot determine"], a: 3 },
+        { q: "Six people in row. A second from right. B third from left. How many between A and B?", o: ["2", "1", "3", "0"], a: 0 },
+        { q: "Five people P,Q,R,S,T in circle. P adjacent to Q and R. T not adjacent to Q. Who opposite P?", o: ["S", "T", "Q", "R"], a: 0 },
+        { q: "Four people in square. A adjacent to B and D. C adjacent to B. Who opposite C?", o: ["A", "B", "D", "Cannot determine"], a: 0 },
+        { q: "Seven friends in row. A second from left. B fifth from right. How many between A and B?", o: ["3", "2", "4", "1"], a: 0 },
+        { q: "Six people in circle. P opposite R. Q between S and T. Who adjacent to U?", o: ["P and Q", "R and S", "T and P", "Q and T"], a: 0 },
+        { q: "Five people in row. A between B and C. D between C and E. Who is in middle?", o: ["C", "A", "D", "B"], a: 0 },
+        { q: "Eight people in circle. A third left of B. C third right of D. Who adjacent to E?", o: ["F and G", "H and A", "B and C", "Cannot determine"], a: 3 },
+        { q: "Six friends in row. A third from left. B fourth from right. How many between A and B?", o: ["1", "2", "3", "0"], a: 0 },
+        { q: "Five people P,Q,R,S,T in circle. P opposite Q. R adjacent to S. T adjacent to P. Who adjacent to Q?", o: ["R and S", "P and T", "S and T", "R and T"], a: 0 },
+        { q: "Four people in square. A adjacent to B and C. D adjacent to C. Who opposite A?", o: ["D", "B", "C", "Cannot determine"], a: 0 },
+        { q: "Seven people in row. A fourth from left. B fifth from right. How many between A and B?", o: ["2", "1", "3", "0"], a: 0 }
+      ],
+
+      
+      // ------------------------------------------------
+      // PUZZLES - 27 Unique Questions
+      // ------------------------------------------------
+      "Puzzles": [
+        { q: "Father 4 times as old as son. In 16 years, twice as old. Son's current age?", o: ["8", "10", "12", "14"], a: 0 },
+        { q: "A number is twice another. Sum is 45. What are numbers?", o: ["15,30", "20,25", "10,35", "18,27"], a: 0 },
+        { q: "Sum of three consecutive even numbers is 48. Middle number?", o: ["14", "16", "18", "20"], a: 1 },
+        { q: "Family has 3 daughters, each has 2 brothers. How many members?", o: ["5", "6", "7", "8"], a: 0 },
+        { q: "Clock shows 3:15. Angle between hour and minute hands?", o: ["0°", "7.5°", "15°", "22.5°"], a: 1 },
+        { q: "A number when multiplied by 3 gives 45. What is the number?", o: ["12", "15", "18", "21"], a: 1 },
+        { q: "Sum of ages of father and son is 50. Father is 3 times as old. Son's age?", o: ["12.5", "15", "18", "20"], a: 0 },
+        { q: "A clock gains 5 minutes every hour. How many minutes will it gain in 6 hours?", o: ["25", "30", "35", "40"], a: 1 },
+        { q: "A number is 5 more than twice another. Sum is 35. What are numbers?", o: ["10,25", "12,23", "15,20", "8,27"], a: 0 },
+        { q: "Three numbers are in ratio 2:3:5. Sum is 100. What is largest number?", o: ["50", "40", "60", "30"], a: 0 },
+        { q: "A person's age is 3 times his son's age. 6 years ago, it was 5 times. Son's age?", o: ["8", "10", "12", "14"], a: 1 },
+        { q: "Sum of squares of two consecutive numbers is 145. What are numbers?", o: ["8,9", "9,10", "10,11", "11,12"], a: 1 },
+        { q: "A clock loses 3 minutes every hour. How many minutes will it lose in 8 hours?", o: ["20", "24", "28", "32"], a: 1 },
+        { q: "A number when divided by 4 gives 12. What is the number?", o: ["40", "44", "48", "52"], a: 2 },
+        { q: "Sum of ages of mother and daughter is 40. Mother is 3 times as old. Daughter's age?", o: ["10", "12", "14", "16"], a: 0 },
+        { q: "A person walks 2 km in 20 minutes. Speed in km/h?", o: ["4", "5", "6", "7"], a: 2 },
+        { q: "A number is 15 less than 3 times another. Sum is 85. What are numbers?", o: ["20,65", "25,60", "30,55", "35,50"], a: 1 },
+        { q: "Three consecutive odd numbers have sum 45. Middle number?", o: ["13", "15", "17", "19"], a: 1 },
+        { q: "A clock shows 10:10. Angle between hour and minute hands?", o: ["110°", "115°", "120°", "125°"], a: 1 },
+        { q: "A person's age is 2.5 times his son's age. Son is 16. Father's age?", o: ["36", "38", "40", "42"], a: 2 },
+        { q: "Sum of three consecutive numbers is 72. Largest number?", o: ["23", "24", "25", "26"], a: 2 },
+        { q: "A number is 20% of 80. What is the number?", o: ["14", "15", "16", "17"], a: 2 },
+        { q: "A clock gains 2 minutes every hour. In 3 hours, how much gain?", o: ["4", "5", "6", "7"], a: 2 },
+        { q: "A number when multiplied by 2.5 gives 50. What is the number?", o: ["18", "19", "20", "21"], a: 2 },
+        { q: "Sum of squares of two numbers is 100. Numbers are 6 and ?", o: ["6", "7", "8", "9"], a: 2 },
+        { q: "A person walks 3 km in 30 minutes. Speed in km/h?", o: ["4", "5", "6", "7"], a: 2 },
+        { q: "A clock shows 9:30. Angle between hour and minute hands?", o: ["100°", "105°", "110°", "115°"], a: 1 }
+      ],
+
+      // ------------------------------------------------
+      // SYLLOGISMS - 27 Unique Questions
+      // ------------------------------------------------
+      "Syllogisms": [
+        { q: "All cats are animals. Some animals are pets. Which conclusion follows?", o: ["Some cats are pets", "All animals are pets", "Some pets are cats", "None"], a: 2 },
+        { q: "All engineers are smart. Ram is an engineer. What can be concluded?", o: ["Ram is smart", "All smart are engineers", "Some smart are engineers", "Both A and C"], a: 3 },
+        { q: "Some doctors are rich. All rich are famous. Which conclusion is correct?", o: ["Some doctors are famous", "All doctors are famous", "No doctors are famous", "Some famous are doctors"], a: 3 },
+        { q: "No teachers are lazy. All students are teachers. What conclusion follows?", o: ["No students are lazy", "Some students are lazy", "All students are lazy", "None"], a: 0 },
+        { q: "All birds have wings. Some flying creatures are birds. Which conclusion is correct?", o: ["Some flying creatures have wings", "All flying creatures have wings", "No flying creatures have wings", "None"], a: 0 },
+        { q: "All pens are blue. Some blue are red. Which conclusion is correct?", o: ["Some pens are red", "All pens are red", "No pens are red", "None"], a: 0 },
+        { q: "No dogs are cats. Some animals are dogs. Which conclusion follows?", o: ["Some animals are not cats", "All animals are cats", "No animals are cats", "None"], a: 0 },
+        { q: "All students are hardworking. Some hardworking are successful. Which conclusion is correct?", o: ["Some students are successful", "All students are successful", "No students are successful", "None"], a: 0 },
+        { q: "Some fruits are sweet. All sweet are tasty. Which conclusion follows?", o: ["Some fruits are tasty", "All fruits are tasty", "No fruits are tasty", "None"], a: 0 },
+        { q: "No books are heavy. All novels are books. What conclusion follows?", o: ["No novels are heavy", "Some novels are heavy", "All novels are heavy", "None"], a: 0 },
+        { q: "All chairs are wooden. Some wooden are brown. Which conclusion is correct?", o: ["Some chairs are brown", "All chairs are brown", "No chairs are brown", "None"], a: 0 },
+        { q: "Some cars are red. All red are fast. Which conclusion follows?", o: ["Some cars are fast", "All cars are fast", "No cars are fast", "None"], a: 0 },
+        { q: "No stars are planets. Some planets are round. Which conclusion is correct?", o: ["Some stars are not round", "All stars are round", "No stars are round", "None"], a: 0 },
+        { q: "All flowers are beautiful. Some beautiful are roses. Which conclusion follows?", o: ["Some flowers are roses", "All flowers are roses", "No flowers are roses", "None"], a: 0 },
+        { q: "Some students are athletes. All athletes are fit. Which conclusion is correct?", o: ["Some students are fit", "All students are fit", "No students are fit", "None"], a: 0 },
+        { q: "No drinks are hot. Some juices are drinks. What conclusion follows?", o: ["No juices are hot", "Some juices are hot", "All juices are hot", "None"], a: 0 },
+        { q: "All animals are living. Some living are humans. Which conclusion is correct?", o: ["Some animals are humans", "All animals are humans", "No animals are humans", "None"], a: 0 },
+        { q: "Some books are interesting. All interesting are expensive. Which conclusion follows?", o: ["Some books are expensive", "All books are expensive", "No books are expensive", "None"], a: 0 },
+        { q: "No trees are short. Some plants are trees. What conclusion follows?", o: ["Some plants are not short", "All plants are short", "No plants are short", "None"], a: 0 },
+        { q: "All cats have tails. Some animals have tails. Which conclusion is correct?", o: ["Some cats are animals", "All cats are animals", "No cats are animals", "None"], a: 0 },
+        { q: "Some fruits are yellow. All yellow are sweet. Which conclusion follows?", o: ["Some fruits are sweet", "All fruits are sweet", "No fruits are sweet", "None"], a: 0 },
+        { q: "No birds can swim. Some animals can swim. What conclusion follows?", o: ["Some birds are animals", "All birds are animals", "No birds are animals", "None"], a: 0 },
+        { q: "All shirts are cotton. Some cotton are white. Which conclusion is correct?", o: ["Some shirts are white", "All shirts are white", "No shirts are white", "None"], a: 0 },
+        { q: "Some vehicles are cars. All cars are expensive. Which conclusion follows?", o: ["Some vehicles are expensive", "All vehicles are expensive", "No vehicles are expensive", "None"], a: 0 },
+        { q: "No liquids are solid. Some substances are liquid. What conclusion follows?", o: ["Some substances are not solid", "All substances are solid", "No substances are solid", "None"], a: 0 },
+        { q: "All computers are electronic. Some electronic are devices. Which conclusion is correct?", o: ["Some computers are devices", "All computers are devices", "No computers are devices", "None"], a: 0 },
+        { q: "Some animals are wild. All wild are dangerous. Which conclusion follows?", o: ["Some animals are dangerous", "All animals are dangerous", "No animals are dangerous", "None"], a: 0 }
+      ],
+
+      
+      // ------------------------------------------------
+      // SYLLOGISMS - 27 Unique Questions
+      // ------------------------------------------------
+      "Syllogisms": [
+        { q: "All cats are animals. Some animals are pets. Which conclusion follows?", o: ["Some cats are pets", "All animals are pets", "Some pets are cats", "None"], a: 2 },
+        { q: "All engineers are smart. Ram is an engineer. What can be concluded?", o: ["Ram is smart", "All smart are engineers", "Some smart are engineers", "Both A and C"], a: 3 },
+        { q: "Some doctors are rich. All rich are famous. Which conclusion is correct?", o: ["Some doctors are famous", "All doctors are famous", "No doctors are famous", "Some famous are doctors"], a: 3 },
+        { q: "No teachers are lazy. All students are teachers. What conclusion follows?", o: ["No students are lazy", "Some students are lazy", "All students are lazy", "None"], a: 0 },
+        { q: "All birds have wings. Some flying creatures are birds. Which conclusion is correct?", o: ["Some flying creatures have wings", "All flying creatures have wings", "No flying creatures have wings", "None"], a: 0 },
+        { q: "All pens are blue. Some blue are red. Which conclusion is correct?", o: ["Some pens are red", "All pens are red", "No pens are red", "None"], a: 0 },
+        { q: "No dogs are cats. Some animals are dogs. Which conclusion follows?", o: ["Some animals are not cats", "All animals are cats", "No animals are cats", "None"], a: 0 },
+        { q: "All students are hardworking. Some hardworking are successful. Which conclusion is correct?", o: ["Some students are successful", "All students are successful", "No students are successful", "None"], a: 0 },
+        { q: "Some fruits are sweet. All sweet are tasty. Which conclusion follows?", o: ["Some fruits are tasty", "All fruits are tasty", "No fruits are tasty", "None"], a: 0 },
+        { q: "No books are heavy. All novels are books. What conclusion follows?", o: ["No novels are heavy", "Some novels are heavy", "All novels are heavy", "None"], a: 0 },
+        { q: "All chairs are wooden. Some wooden are brown. Which conclusion is correct?", o: ["Some chairs are brown", "All chairs are brown", "No chairs are brown", "None"], a: 0 },
+        { q: "Some cars are red. All red are fast. Which conclusion follows?", o: ["Some cars are fast", "All cars are fast", "No cars are fast", "None"], a: 0 },
+        { q: "No stars are planets. Some planets are round. Which conclusion is correct?", o: ["Some stars are not round", "All stars are round", "No stars are round", "None"], a: 0 },
+        { q: "All flowers are beautiful. Some beautiful are roses. Which conclusion follows?", o: ["Some flowers are roses", "All flowers are roses", "No flowers are roses", "None"], a: 0 },
+        { q: "Some students are athletes. All athletes are fit. Which conclusion is correct?", o: ["Some students are fit", "All students are fit", "No students are fit", "None"], a: 0 },
+        { q: "No drinks are hot. Some juices are drinks. What conclusion follows?", o: ["No juices are hot", "Some juices are hot", "All juices are hot", "None"], a: 0 },
+        { q: "All animals are living. Some living are humans. Which conclusion is correct?", o: ["Some animals are humans", "All animals are humans", "No animals are humans", "None"], a: 0 },
+        { q: "Some books are interesting. All interesting are expensive. Which conclusion follows?", o: ["Some books are expensive", "All books are expensive", "No books are expensive", "None"], a: 0 },
+        { q: "No trees are short. Some plants are trees. What conclusion follows?", o: ["Some plants are not short", "All plants are short", "No plants are short", "None"], a: 0 },
+        { q: "All cats have tails. Some animals have tails. Which conclusion is correct?", o: ["Some cats are animals", "All cats are animals", "No cats are animals", "None"], a: 0 },
+        { q: "Some fruits are yellow. All yellow are sweet. Which conclusion follows?", o: ["Some fruits are sweet", "All fruits are sweet", "No fruits are sweet", "None"], a: 0 },
+        { q: "No birds can swim. Some animals can swim. What conclusion follows?", o: ["Some birds are animals", "All birds are animals", "No birds are animals", "None"], a: 0 },
+        { q: "All shirts are cotton. Some cotton are white. Which conclusion is correct?", o: ["Some shirts are white", "All shirts are white", "No shirts are white", "None"], a: 0 },
+        { q: "Some vehicles are cars. All cars are expensive. Which conclusion follows?", o: ["Some vehicles are expensive", "All vehicles are expensive", "No vehicles are expensive", "None"], a: 0 },
+        { q: "No liquids are solid. Some substances are liquid. What conclusion follows?", o: ["Some substances are not solid", "All substances are solid", "No substances are solid", "None"], a: 0 },
+        { q: "All computers are electronic. Some electronic are devices. Which conclusion is correct?", o: ["Some computers are devices", "All computers are devices", "No computers are devices", "None"], a: 0 },
+        { q: "Some animals are wild. All wild are dangerous. Which conclusion follows?", o: ["Some animals are dangerous", "All animals are dangerous", "No animals are dangerous", "None"], a: 0 }
+      ],
+
+      
+      // ------------------------------------------------
+      // STATEMENTS - 27 Unique Questions
+      // ------------------------------------------------
+      "Statements": [
+        { q: "Statement: All companies are profit-making. What is the assumption?", o: ["Companies want profit", "Profit-making companies are good", "All companies are successful", "None"], a: 0 },
+        { q: "Statement: Hard work leads to success. What can be inferred?", o: ["Success comes from hard work", "All hardworking people are successful", "Success is easy", "None"], a: 0 },
+        { q: "Statement: Time management is essential for success. What is the conclusion?", o: ["Successful people manage time well", "All successful people manage time", "Time management is easy", "None"], a: 0 },
+        { q: "Statement: Reading improves vocabulary. What is the assumption?", o: ["People want to improve vocabulary", "Reading is easy", "Vocabulary is important", "None"], a: 0 },
+        { q: "Statement: Teamwork leads to better results. What is the inference?", o: ["Better results come from teamwork", "All teams succeed", "Individual work is better", "None"], a: 0 },
+        { q: "Statement: Exercise keeps you healthy. What is the assumption?", o: ["People want to be healthy", "Exercise is accessible", "Exercise is beneficial", "None"], a: 0 },
+        { q: "Statement: Education is important for success. What can be concluded?", o: ["Successful people are educated", "All educated are successful", "Education is easy", "None"], a: 0 },
+        { q: "Statement: Honesty is the best policy. What is the assumption?", o: ["People value honesty", "Honesty leads to success", "Dishonesty is bad", "None"], a: 0 },
+        { q: "Statement: Technology makes life easier. What is the inference?", o: ["Easier life comes from technology", "All technology is good", "Life without technology is hard", "None"], a: 0 },
+        { q: "Statement: Good food is necessary for health. What is the assumption?", o: ["People care about health", "Good food is available", "Health depends on food", "None"], a: 0 },
+        { q: "Statement: Practice makes perfect. What can be concluded?", o: ["Perfection comes from practice", "All practice leads to perfection", "Practice is easy", "None"], a: 0 },
+        { q: "Statement: Money cannot buy happiness. What is the assumption?", o: ["Happiness is not bought", "Money is important", "People want happiness", "None"], a: 0 },
+        { q: "Statement: Knowledge is power. What is the inference?", o: ["Power comes from knowledge", "All knowledge gives power", "Knowledge is important", "None"], a: 0 },
+        { q: "Statement: Health is wealth. What is the assumption?", o: ["People value health", "Health leads to wealth", "Wealth is important", "None"], a: 0 },
+        { q: "Statement: Unity is strength. What can be concluded?", o: ["Strength comes from unity", "All unity gives strength", "Unity is important", "None"], a: 0 },
+        { q: "Statement: Patience is a virtue. What is the assumption?", o: ["People value patience", "Patience leads to success", "Virtues are important", "None"], a: 0 },
+        { q: "Statement: Early bird catches the worm. What is the inference?", o: ["Success comes from being early", "All early risers are successful", "Being early is important", "None"], a: 0 },
+        { q: "Statement: Actions speak louder than words. What is the assumption?", o: ["Actions are important", "Words are not important", "People judge by actions", "None"], a: 0 },
+        { q: "Statement: Where there is will, there is a way. What can be concluded?", o: ["Will power leads to solutions", "All problems have solutions", "Will is important", "None"], a: 0 },
+        { q: "Statement: Good health is important for success. What can be inferred?", o: ["Success requires health", "All healthy people succeed", "Health is easy", "None"], a: 0 },
+        { q: "Statement: Hard work pays off. What is the assumption?", o: ["People want rewards", "Hard work gives rewards", "Rewards are important", "None"], a: 0 },
+        { q: "Statement: Opportunity knocks only once. What is the inference?", o: ["Opportunities are rare", "All opportunities are unique", "Opportunity is important", "None"], a: 0 },
+        { q: "Statement: Charity begins at home. What is the assumption?", o: ["Family is important", "Charity starts with family", "Charity is important", "None"], a: 0 },
+        { q: "Statement: Knowledge is power. What is the inference?", o: ["Power comes from knowledge", "All knowledge gives power", "Knowledge is important", "None"], a: 0 },
+        { q: "Statement: Health is wealth. What can be concluded?", o: ["Health is valuable", "All healthy people are wealthy", "Wealth is important", "None"], a: 0 },
+        { q: "Statement: Time is money. What is the assumption?", o: ["Time is valuable", "Money is important", "Both time and money are valuable", "None"], a: 2 },
+        { q: "Statement: Waste not, want not. What can be inferred?", o: ["Waste leads to poverty", "Conservation is important", "Both A and B", "None"], a: 2 }
+      ],
+
+      
+      // ------------------------------------------------
+      // ASSUMPTIONS - 27 Unique Questions
+      // ------------------------------------------------
+      "Assumptions": [
+        { q: "Statement: Company will hire more employees. Which is an assumption?", o: ["Company is growing", "Employees are available", "Company has funds", "All of the above"], a: 3 },
+        { q: "Statement: Students should study regularly. What is the assumption?", o: ["Regular study helps", "Students want to study", "Teachers are available", "None"], a: 0 },
+        { q: "Statement: Online learning is the future. Which is the assumption?", o: ["People have internet access", "Online learning is effective", "Traditional learning will decline", "All of the above"], a: 3 },
+        { q: "Statement: Good food is necessary for health. What is the assumption?", o: ["People care about health", "Good food is available", "Health depends on food", "All of the above"], a: 3 },
+        { q: "Statement: Regular exercise keeps you fit. What is the assumption?", o: ["People want to be fit", "Exercise is accessible", "Exercise is beneficial", "All of the above"], a: 3 },
+        { q: "Statement: Education is important for development. Which is an assumption?", o: ["Education leads to development", "People want development", "Education is available", "All of the above"], a: 3 },
+        { q: "Statement: Technology improves productivity. What is the assumption?", o: ["Technology increases efficiency", "People use technology", "Productivity is important", "All of the above"], a: 3 },
+        { q: "Statement: Teamwork leads to success. Which is an assumption?", o: ["Teamwork is effective", "People work well in teams", "Success is the goal", "All of the above"], a: 3 },
+        { q: "Statement: Hard work is the key to success. What is the assumption?", o: ["Hard work leads to success", "People want success", "Success is valuable", "All of the above"], a: 3 },
+        { q: "Statement: Time management is crucial. Which is an assumption?", o: ["Time is limited", "People can manage time", "Time management is beneficial", "All of the above"], a: 3 },
+        { q: "Statement: Innovation drives growth. What is the assumption?", o: ["Innovation leads to growth", "People innovate", "Growth is important", "All of the above"], a: 3 },
+        { q: "Statement: Quality education is important. Which is an assumption?", o: ["Education quality matters", "People value education", "Education is accessible", "All of the above"], a: 3 },
+        { q: "Statement: Digital skills are essential. What is the assumption?", o: ["Digital world requires skills", "People need digital skills", "Skills are important", "All of the above"], a: 3 },
+        { q: "Statement: Customer satisfaction is key. Which is an assumption?", o: ["Satisfied customers are important", "Customers can be satisfied", "Business depends on customers", "All of the above"], a: 3 },
+        { q: "Statement: Communication skills matter. What is the assumption?", o: ["Communication affects success", "People can improve skills", "Skills are valuable", "All of the above"], a: 3 },
+        { q: "Statement: Financial planning is necessary. Which is an assumption?", o: ["Planning helps finances", "People have finances", "Financial goals exist", "All of the above"], a: 3 },
+        { q: "Statement: Healthy lifestyle is important. What is the assumption?", o: ["Health depends on lifestyle", "People can choose lifestyle", "Health is valuable", "All of the above"], a: 3 },
+        { q: "Statement: Continuous learning is essential. Which is an assumption?", o: ["Learning improves life", "People can learn continuously", "Learning is important", "All of the above"], a: 3 },
+        { q: "Statement: Security is a priority. What is the assumption?", o: ["Security is important", "Threats exist", "People want security", "All of the above"], a: 3 },
+        { q: "Statement: Sustainability is important. Which is an assumption?", o: ["Future depends on sustainability", "People can be sustainable", "Sustainability is valuable", "All of the above"], a: 3 },
+        { q: "Statement: Diversity brings strength. What is the assumption?", o: ["Diversity is beneficial", "People are diverse", "Strength comes from diversity", "All of the above"], a: 3 },
+        { q: "Statement: Ethics are important in business. Which is an assumption?", o: ["Ethics affect business", "People value ethics", "Business depends on ethics", "All of the above"], a: 3 },
+        { q: "Statement: Innovation is key to success. What is the assumption?", o: ["Innovation leads to success", "People can innovate", "Success is desired", "All of the above"], a: 3 },
+        { q: "Statement: Safety is paramount. Which is an assumption?", o: ["Safety is important", "Risks exist", "People want safety", "All of the above"], a: 3 },
+        { q: "Statement: Quality matters in products. What is the assumption?", o: ["Quality affects satisfaction", "People value quality", "Products can have quality", "All of the above"], a: 3 },
+        { q: "Statement: Service is important. Which is an assumption?", o: ["Service affects reputation", "People value service", "Service can be provided", "All of the above"], a: 3 },
+        { q: "Statement: Loyalty is important in relationships. What is the assumption?", o: ["Loyalty matters", "People can be loyal", "Relationships depend on loyalty", "All of the above"], a: 3 }
+      ],
+
+      
+      // ------------------------------------------------
+      // CAUSE & EFFECT - 27 Unique Questions
+      // ------------------------------------------------
+      "Cause & Effect": [
+        { q: "What is the cause of traffic jams in cities?", o: ["More vehicles on roads", "Good weather", "More public transport", "Better infrastructure"], a: 0 },
+        { q: "What is the effect of heavy rain?", o: ["Flooding", "Drought", "Heatwave", "Clear skies"], a: 0 },
+        { q: "What causes deforestation?", o: ["Urbanization", "Reforestation", "Afforestation", "Conservation"], a: 0 },
+        { q: "What is the effect of global warming?", o: ["Rising temperatures", "Cooler weather", "Less rain", "Clear skies"], a: 0 },
+        { q: "What causes stress in students?", o: ["Exams", "Holidays", "Fun activities", "Sleep"], a: 0 },
+        { q: "What causes air pollution?", o: ["Industrial emissions", "Clean energy", "Less vehicles", "Afforestation"], a: 0 },
+        { q: "What is the effect of good education?", o: ["Better job opportunities", "Unemployment", "Poverty", "Ignorance"], a: 0 },
+        { q: "What causes population growth?", o: ["Improved healthcare", "War", "Natural disasters", "Famine"], a: 0 },
+        { q: "What is the effect of exercise?", o: ["Better health", "Laziness", "Sickness", "Fatigue"], a: 0 },
+        { q: "What causes poverty?", o: ["Lack of education", "Good economy", "Job availability", "High income"], a: 0 },
+        { q: "What is the effect of pollution?", o: ["Health problems", "Clean air", "Better environment", "Green cities"], a: 0 },
+        { q: "What causes obesity?", o: ["Unhealthy diet", "Exercise", "Healthy food", "Sports"], a: 0 },
+        { q: "What is the effect of deforestation?", o: ["Climate change", "Forest growth", "Cleaner air", "Wildlife increase"], a: 0 },
+        { q: "What causes water scarcity?", o: ["Poor water management", "Rainfall", "Water conservation", "Water recycling"], a: 0 },
+        { q: "What is the effect of technology?", o: ["Efficiency", "Harder life", "Less communication", "Slower work"], a: 0 },
+        { q: "What causes unemployment?", o: ["Lack of skills", "Job creation", "Economic growth", "Industrialization"], a: 0 },
+        { q: "What is the effect of smoking?", o: ["Health issues", "Better health", "More energy", "Longevity"], a: 0 },
+        { q: "What causes climate change?", o: ["Greenhouse gases", "Clean energy", "Tree planting", "Pollution control"], a: 0 },
+        { q: "What is the effect of overeating?", o: ["Weight gain", "Good health", "Energy", "Fitness"], a: 0 },
+        { q: "What causes desertification?", o: ["Deforestation", "Rainforests", "Water bodies", "Green cover"], a: 0 },
+        { q: "What is the effect of stress?", o: ["Anxiety", "Happiness", "Relaxation", "Peace"], a: 0 },
+        { q: "What causes inflation?", o: ["High demand", "Low prices", "Deflation", "Stable economy"], a: 0 },
+        { q: "What is the effect of laziness?", o: ["Low productivity", "Success", "Achievement", "Growth"], a: 0 },
+        { q: "What causes academic failure?", o: ["Lack of study", "Good teaching", "Motivation", "Quality education"], a: 0 },
+        { q: "What is the effect of corruption?", o: ["Poor development", "Progress", "Growth", "Improvement"], a: 0 },
+        { q: "What causes migration?", o: ["Better opportunities", "Good conditions", "Stability", "Peace"], a: 0 },
+        { q: "What is the effect of technology addiction?", o: ["Health issues", "Better lifestyle", "More socializing", "Success"], a: 0 }
+      ],
+
+
+      
+      // ------------------------------------------------
+      // NUMBER SERIES - 27 Unique Questions
+      // ------------------------------------------------
+      "Number Series": [
+        { q: "Find next: 2, 6, 12, 20, 30, ?", o: ["42", "44", "46", "48"], a: 0 },
+        { q: "Find missing: 5, 10, 17, 26, 37, ?", o: ["48", "50", "52", "54"], a: 1 },
+        { q: "Find next: 3, 9, 27, 81, ?", o: ["162", "243", "324", "405"], a: 1 },
+        { q: "Find missing: 100, 81, 64, 49, 36, ?", o: ["25", "16", "9", "4"], a: 0 },
+        { q: "Find next: 1, 4, 9, 16, 25, ?", o: ["32", "34", "36", "38"], a: 2 },
+        { q: "Find missing: 7, 14, 28, 56, ?", o: ["102", "104", "106", "112"], a: 3 },
+        { q: "Find next: 11, 13, 17, 19, 23, ?", o: ["27", "29", "31", "33"], a: 1 },
+        { q: "Find missing: 2, 6, 18, 54, ?", o: ["108", "162", "216", "270"], a: 1 },
+        { q: "Find next: 1, 8, 27, 64, 125, ?", o: ["196", "216", "256", "343"], a: 1 },
+        { q: "Find missing: 4, 9, 16, 25, 36, ?", o: ["42", "44", "48", "49"], a: 3 },
+        { q: "Find next: 5, 15, 45, 135, ?", o: ["270", "405", "540", "675"], a: 1 },
+        { q: "Find missing: 2, 5, 10, 17, 26, ?", o: ["35", "36", "37", "38"], a: 2 },
+        { q: "Find next: 3, 8, 15, 24, 35, ?", o: ["46", "48", "50", "52"], a: 1 },
+        { q: "Find missing: 6, 12, 20, 30, 42, ?", o: ["52", "54", "56", "58"], a: 2 },
+        { q: "Find next: 1, 3, 9, 27, 81, ?", o: ["162", "189", "216", "243"], a: 3 },
+        { q: "Find missing: 8, 27, 64, 125, ?", o: ["196", "216", "256", "343"], a: 1 },
+        { q: "Find next: 2, 8, 18, 32, 50, ?", o: ["68", "70", "72", "74"], a: 2 },
+        { q: "Find missing: 5, 13, 25, 41, 61, ?", o: ["85", "87", "89", "91"], a: 0 },
+        { q: "Find next: 7, 22, 43, 70, 103, ?", o: ["138", "140", "142", "144"], a: 2 },
+        { q: "Find missing: 10, 17, 26, 37, 50, ?", o: ["63", "65", "67", "69"], a: 1 },
+        { q: "Find next: 3, 10, 21, 36, 55, ?", o: ["78", "80", "82", "84"], a: 0 },
+        { q: "Find missing: 4, 12, 36, 108, ?", o: ["216", "324", "432", "540"], a: 1 },
+        { q: "Find next: 1, 6, 15, 28, 45, ?", o: ["62", "64", "66", "68"], a: 2 },
+        { q: "Find missing: 8, 15, 24, 35, 48, ?", o: ["60", "62", "63", "65"], a: 2 },
+        { q: "Find next: 5, 16, 33, 56, 85, ?", o: ["116", "118", "120", "122"], a: 2 },
+        { q: "Find missing: 9, 20, 35, 54, 77, ?", o: ["100", "102", "104", "106"], a: 2 },
+        { q: "Find next: 6, 15, 28, 45, 66, ?", o: ["89", "91", "93", "95"], a: 1 }
+      ],
+
+      // ------------------------------------------------
+      // ANALOGIES - 27 Unique Questions
+      // ------------------------------------------------
+      "Analogies": [
+        { q: "Dog is to Puppy as Cat is to ?", o: ["Kitten", "Cub", "Foal", "Chick"], a: 0 },
+        { q: "Book is to Pages as House is to ?", o: ["Rooms", "Walls", "Windows", "Doors"], a: 0 },
+        { q: "Water is to Liquid as Ice is to ?", o: ["Solid", "Gas", "Plasma", "Liquid"], a: 0 },
+        { q: "Teacher is to School as Doctor is to ?", o: ["Hospital", "Office", "Clinic", "Laboratory"], a: 0 },
+        { q: "Square is to 4 as Triangle is to ?", o: ["3", "4", "5", "6"], a: 0 },
+        { q: "Pen is to Writing as Brush is to ?", o: ["Painting", "Drawing", "Sketching", "Coloring"], a: 0 },
+        { q: "Day is to Night as Sun is to ?", o: ["Moon", "Stars", "Clouds", "Sky"], a: 0 },
+        { q: "King is to Kingdom as President is to ?", o: ["Country", "State", "City", "Village"], a: 0 },
+        { q: "Car is to Garage as Boat is to ?", o: ["Harbor", "Garage", "Port", "Dock"], a: 0 },
+        { q: "Table is to Wood as Windows is to ?", o: ["Glass", "Metal", "Plastic", "Steel"], a: 0 },
+        { q: "Pencil is to Sharpener as Knife is to ?", o: ["Sharpener", "Grinder", "File", "Saw"], a: 0 },
+        { q: "Electricity is to Current as Water is to ?", o: ["Flow", "River", "Ocean", "Lake"], a: 0 },
+        { q: "Student is to Class as Worker is to ?", o: ["Factory", "Office", "Building", "Company"], a: 0 },
+        { q: "Milk is to White as Coal is to ?", o: ["Black", "Brown", "Grey", "White"], a: 0 },
+        { q: "Nose is to Smell as Ear is to ?", o: ["Hearing", "Listening", "Sound", "Music"], a: 0 },
+        { q: "Chair is to Sit as Bed is to ?", o: ["Sleep", "Rest", "Relax", "Lay"], a: 0 },
+        { q: "Rain is to Water as Snow is to ?", o: ["Ice", "Cold", "White", "Snowflakes"], a: 0 },
+        { q: "Father is to Parent as Brother is to ?", o: ["Sibling", "Relative", "Family", "Member"], a: 0 },
+        { q: "Music is to Listen as Food is to ?", o: ["Eat", "Taste", "Cook", "Serve"], a: 0 },
+        { q: "Bird is to Wing as Fish is to ?", o: ["Fin", "Scale", "Tail", "Water"], a: 0 },
+        { q: "Garden is to Flowers as Forest is to ?", o: ["Trees", "Animals", "Plants", "Leaves"], a: 0 },
+        { q: "Clock is to Time as Thermometer is to ?", o: ["Temperature", "Heat", "Cold", "Weather"], a: 0 },
+        { q: "Book is to Author as Song is to ?", o: ["Singer", "Lyricist", "Composer", "Musician"], a: 0 },
+        { q: "Ocean is to Water as Desert is to ?", o: ["Sand", "Heat", "Camel", "Oasis"], a: 0 },
+        { q: "School is to Principal as Company is to ?", o: ["CEO", "Manager", "Employee", "Worker"], a: 0 },
+        { q: "Air is to Breathe as Water is to ?", o: ["Drink", "Swim", "Wash", "Flow"], a: 0 },
+        { q: "City is to Mayor as State is to ?", o: ["Governor", "Chief Minister", "President", "Minister"], a: 0 }
+      ],
+
+      // ------------------------------------------------
+      // CLASSIFICATION - 27 Unique Questions
+      // ------------------------------------------------
+      "Classification": [
+        { q: "Which is the odd one out: Apple, Banana, Orange, Carrot?", o: ["Apple", "Banana", "Orange", "Carrot"], a: 3 },
+        { q: "Which is the odd one out: 2, 4, 6, 9?", o: ["2", "4", "6", "9"], a: 3 },
+        { q: "Which is the odd one out: Dog, Cat, Cow, Lion?", o: ["Dog", "Cat", "Cow", "Lion"], a: 2 },
+        { q: "Which is the odd one out: Circle, Square, Triangle, Sphere?", o: ["Circle", "Square", "Triangle", "Sphere"], a: 3 },
+        { q: "Which is the odd one out: 11, 13, 17, 21?", o: ["11", "13", "17", "21"], a: 3 },
+        { q: "Which is the odd one out: Mercury, Venus, Earth, Jupiter?", o: ["Mercury", "Venus", "Earth", "Jupiter"], a: 3 },
+        { q: "Which is the odd one out: Biology, Chemistry, Physics, History?", o: ["Biology", "Chemistry", "Physics", "History"], a: 3 },
+        { q: "Which is the odd one out: 3, 6, 9, 12, 16?", o: ["3", "6", "9", "16"], a: 3 },
+        { q: "Which is the odd one out: Lion, Tiger, Leopard, Elephant?", o: ["Lion", "Tiger", "Leopard", "Elephant"], a: 3 },
+        { q: "Which is the odd one out: Monday, Tuesday, Friday, Sunday?", o: ["Monday", "Tuesday", "Friday", "Sunday"], a: 3 },
+        { q: "Which is the odd one out: Rose, Lily, Mango, Sunflower?", o: ["Rose", "Lily", "Mango", "Sunflower"], a: 2 },
+        { q: "Which is the odd one out: 8, 27, 64, 125, 200?", o: ["8", "27", "64", "200"], a: 3 },
+        { q: "Which is the odd one out: Car, Bus, Truck, Bicycle?", o: ["Car", "Bus", "Truck", "Bicycle"], a: 3 },
+        { q: "Which is the odd one out: January, March, May, December?", o: ["January", "March", "May", "December"], a: 2 },
+        { q: "Which is the odd one out: Table, Chair, Bed, Window?", o: ["Table", "Chair", "Bed", "Window"], a: 3 },
+        { q: "Which is the odd one out: 2, 5, 9, 12, 18?", o: ["2", "5", "9", "12"], a: 1 },
+        { q: "Which is the odd one out: Red, Blue, Green, Yellow, Orange, Pink?", o: ["Red", "Blue", "Green", "Pink"], a: 3 },
+        { q: "Which is the odd one out: Square, Rectangle, Cube, Triangle?", o: ["Square", "Rectangle", "Cube", "Triangle"], a: 2 },
+        { q: "Which is the odd one out: 15, 21, 27, 33, 39, 45, 49?", o: ["15", "21", "27", "49"], a: 3 },
+        { q: "Which is the odd one out: Sparrow, Eagle, Penguin, Parrot?", o: ["Sparrow", "Eagle", "Penguin", "Parrot"], a: 2 },
+        { q: "Which is the odd one out: Coffee, Tea, Milk, Juice, Water?", o: ["Coffee", "Tea", "Milk", "Water"], a: 3 },
+        { q: "Which is the odd one out: 4, 9, 16, 25, 36, 49, 64, 81, 100, 144?", o: ["4", "9", "16", "144"], a: 3 },
+        { q: "Which is the odd one out: Shirt, Pants, Shoes, Hat, Gloves?", o: ["Shirt", "Pants", "Shoes", "Gloves"], a: 2 },
+        { q: "Which is the odd one out: Monday, Wednesday, Friday, Saturday?", o: ["Monday", "Wednesday", "Friday", "Saturday"], a: 3 },
+        { q: "Which is the odd one out: Gold, Silver, Bronze, Copper, Iron?", o: ["Gold", "Silver", "Bronze", "Iron"], a: 2 },
+        { q: "Which is the odd one out: Brain, Heart, Liver, Kidney, Eye?", o: ["Brain", "Heart", "Liver", "Eye"], a: 3 },
+        { q: "Which is the odd one out: Cricket, Football, Tennis, Chess?", o: ["Cricket", "Football", "Tennis", "Chess"], a: 3 }
+      ],
+
+
+      
+      // ------------------------------------------------
+      // CALENDARS - 27 Unique Questions
+      // ------------------------------------------------
+      "Calendars": [
+        { q: "What day was Jan 1, 2000?", o: ["Monday", "Tuesday", "Saturday", "Sunday"], a: 2 },
+        { q: "Days in February in a leap year?", o: ["28", "29", "30", "31"], a: 1 },
+        { q: "What day is Jan 26, 2024?", o: ["Monday", "Tuesday", "Friday", "Sunday"], a: 2 },
+        { q: "A day on the calendar is:", o: ["24 hours", "12 hours", "36 hours", "48 hours"], a: 0 },
+        { q: "How many months have 31 days?", o: ["5", "6", "7", "8"], a: 2 },
+        { q: "What day was Jan 1, 2020?", o: ["Monday", "Tuesday", "Wednesday", "Thursday"], a: 2 },
+        { q: "How many days in a leap year?", o: ["365", "366", "367", "368"], a: 1 },
+        { q: "What day is August 15, 2024?", o: ["Monday", "Tuesday", "Thursday", "Friday"], a: 2 },
+        { q: "Which month has 28 days normally?", o: ["February", "March", "April", "May"], a: 0 },
+        { q: "What day was Dec 31, 1999?", o: ["Monday", "Tuesday", "Friday", "Saturday"], a: 2 },
+        { q: "How many weeks in a year?", o: ["52", "53", "54", "55"], a: 0 },
+        { q: "What day is Jan 1, 2025?", o: ["Monday", "Tuesday", "Wednesday", "Thursday"], a: 2 },
+        { q: "Which year is a leap year among these?", o: ["2000", "2002", "2006", "2010"], a: 0 },
+        { q: "What day was Jan 1, 2010?", o: ["Monday", "Tuesday", "Friday", "Saturday"], a: 2 },
+        { q: "How many days in December?", o: ["30", "31", "28", "29"], a: 1 },
+        { q: "What day is July 4, 2024?", o: ["Monday", "Tuesday", "Thursday", "Friday"], a: 2 },
+        { q: "What day was Jan 1, 2005?", o: ["Monday", "Tuesday", "Friday", "Saturday"], a: 2 },
+        { q: "How many days in September?", o: ["28", "29", "30", "31"], a: 2 },
+        { q: "What day is Christmas 2024?", o: ["Monday", "Tuesday", "Wednesday", "Thursday"], a: 2 },
+        { q: "What day was Jan 1, 2015?", o: ["Monday", "Tuesday", "Friday", "Saturday"], a: 2 },
+        { q: "How many days in April?", o: ["28", "29", "30", "31"], a: 2 },
+        { q: "What day is New Year 2025?", o: ["Monday", "Tuesday", "Wednesday", "Thursday"], a: 2 },
+        { q: "What day was Jan 1, 2021?", o: ["Monday", "Tuesday", "Friday", "Saturday"], a: 2 },
+        { q: "How many days in June?", o: ["28", "29", "30", "31"], a: 2 },
+        { q: "What day is Republic Day 2024?", o: ["Monday", "Tuesday", "Friday", "Sunday"], a: 2 },
+        { q: "What day was Jan 1, 2019?", o: ["Monday", "Tuesday", "Wednesday", "Thursday"], a: 2 },
+        { q: "How many days in November?", o: ["28", "29", "30", "31"], a: 2 }
+      ],
+
+      // ------------------------------------------------
+      // CUBES & DICE - 27 Unique Questions
+      // ------------------------------------------------
+      "Cubes & Dice": [
+        { q: "How many faces does a cube have?", o: ["4", "5", "6", "8"], a: 2 },
+        { q: "Sum of opposite faces on a dice?", o: ["5", "6", "7", "8"], a: 2 },
+        { q: "How many vertices does a cube have?", o: ["6", "8", "10", "12"], a: 1 },
+        { q: "Probability of getting >4 on a dice?", o: ["1/3", "1/2", "2/3", "1/6"], a: 0 },
+        { q: "How many edges does a cube have?", o: ["8", "10", "12", "14"], a: 2 },
+        { q: "On a dice, what is opposite of 1 if 2,3,4,5 are adjacent?", o: ["6", "1", "2", "3"], a: 0 },
+        { q: "How many surfaces on a cube?", o: ["4", "5", "6", "8"], a: 2 },
+        { q: "A dice has 3 faces visible. How many faces hidden?", o: ["1", "2", "3", "4"], a: 2 },
+        { q: "How many diagonals in a cube?", o: ["2", "4", "6", "8"], a: 1 },
+        { q: "Probability of getting even number on a dice?", o: ["1/3", "1/2", "2/3", "1/6"], a: 1 },
+        { q: "How many vertices in a dice?", o: ["6", "8", "10", "12"], a: 1 },
+        { q: "What is opposite to 4 if 1,2,3,5 are adjacent?", o: ["6", "4", "3", "2"], a: 0 },
+        { q: "How many edges in a dice?", o: ["8", "10", "12", "14"], a: 2 },
+        { q: "Probability of getting odd number on a dice?", o: ["1/3", "1/2", "2/3", "1/6"], a: 1 },
+        { q: "How many surfaces in a dice?", o: ["4", "5", "6", "8"], a: 2 },
+        { q: "What is opposite to 3 if 1,2,4,5 are adjacent?", o: ["6", "3", "4", "5"], a: 0 },
+        { q: "How many faces of a cube are visible from one corner?", o: ["1", "2", "3", "4"], a: 2 },
+        { q: "Probability of getting prime number on a dice?", o: ["1/3", "1/2", "2/3", "1/6"], a: 1 },
+        { q: "How many vertices in a cube?", o: ["6", "8", "10", "12"], a: 1 },
+        { q: "What is opposite to 2 if 1,3,4,6 are adjacent?", o: ["5", "2", "4", "6"], a: 0 },
+        { q: "How many edges in a cube?", o: ["8", "10", "12", "14"], a: 2 },
+        { q: "Probability of getting number divisible by 2?", o: ["1/3", "1/2", "2/3", "1/6"], a: 1 },
+        { q: "How many faces of a dice?", o: ["4", "5", "6", "8"], a: 2 },
+        { q: "What is opposite to 5 if 1,2,3,4 are adjacent?", o: ["6", "5", "4", "3"], a: 0 },
+        { q: "How many vertices in a dice?", o: ["6", "8", "10", "12"], a: 1 },
+        { q: "Probability of getting number less than 3?", o: ["1/6", "2/6", "3/6", "4/6"], a: 1 },
+        { q: "How many edges in a dice?", o: ["8", "10", "12", "14"], a: 2 }
+      ],
+
+      // ------------------------------------------------
+      // DATA SUFFICIENCY - 27 Unique Questions
+      // ------------------------------------------------
+      "Data Sufficiency": [
+        { q: "Is x > 5? Statement 1: x+3=8. Statement 2: x-2=3.", o: ["Only 1", "Only 2", "Both", "Neither"], a: 2 },
+        { q: "Age of John? Statement 1: John 5 years older than Mary. Statement 2: Mary is 25.", o: ["Only 1", "Only 2", "Both", "Neither"], a: 2 },
+        { q: "Is number even? Statement 1: Divisible by 2. Statement 2: Divisible by 4.", o: ["Only 1", "Only 2", "Both", "Neither"], a: 2 },
+        { q: "Area of rectangle? Statement 1: Length=5cm. Statement 2: Breadth=3cm.", o: ["Only 1", "Only 2", "Both", "Neither"], a: 2 },
+        { q: "Is John a student? Statement 1: John is 15. Statement 2: John goes to school.", o: ["Only 1", "Only 2", "Both", "Neither"], a: 1 },
+        { q: "Is x = 10? Statement 1: x+5=15. Statement 2: x-5=5.", o: ["Only 1", "Only 2", "Both", "Neither"], a: 2 },
+        { q: "Speed of car? Statement 1: Covers 120 km in 2 hours. Statement 2: Covers 60 km in 1 hour.", o: ["Only 1", "Only 2", "Both", "Neither"], a: 2 },
+        { q: "Is triangle right-angled? Statement 1: Sides 3,4,5. Statement 2: Sides 5,12,13.", o: ["Only 1", "Only 2", "Both", "Neither"], a: 2 },
+        { q: "Number of students? Statement 1: 40% are boys. Statement 2: There are 24 girls.", o: ["Only 1", "Only 2", "Both", "Neither"], a: 1 },
+        { q: "Is x < 10? Statement 1: x+5=12. Statement 2: x-3=4.", o: ["Only 1", "Only 2", "Both", "Neither"], a: 2 },
+        { q: "Cost of book? Statement 1: Book is $5 more than pen. Statement 2: Pen is $10.", o: ["Only 1", "Only 2", "Both", "Neither"], a: 2 },
+        { q: "Is number prime? Statement 1: Divisible by 1 and itself. Statement 2: Not divisible by 2.", o: ["Only 1", "Only 2", "Both", "Neither"], a: 0 },
+        { q: "Area of circle? Statement 1: Radius=7cm. Statement 2: Diameter=14cm.", o: ["Only 1", "Only 2", "Both", "Neither"], a: 2 },
+        { q: "Is x even? Statement 1: x+2 is even. Statement 2: x-2 is even.", o: ["Only 1", "Only 2", "Both", "Neither"], a: 2 },
+        { q: "Population of city? Statement 1: 30% are children. Statement 2: 25% are adults.", o: ["Only 1", "Only 2", "Both", "Neither"], a: 3 },
+        { q: "Is x = y? Statement 1: x+3=y+3. Statement 2: x-2=y-2.", o: ["Only 1", "Only 2", "Both", "Neither"], a: 2 },
+        { q: "Value of x? Statement 1: 2x+5=15. Statement 2: 3x-2=13.", o: ["Only 1", "Only 2", "Both", "Neither"], a: 2 },
+        { q: "Is number divisible by 6? Statement 1: Divisible by 2. Statement 2: Divisible by 3.", o: ["Only 1", "Only 2", "Both", "Neither"], a: 1 },
+        { q: "Area of square? Statement 1: Side=4cm. Statement 2: Perimeter=16cm.", o: ["Only 1", "Only 2", "Both", "Neither"], a: 2 },
+        { q: "Is x positive? Statement 1: x+3=5. Statement 2: x-2=1.", o: ["Only 1", "Only 2", "Both", "Neither"], a: 2 },
+        { q: "Speed of train? Statement 1: Covers 200 km in 4 hours. Statement 2: Covers 150 km in 3 hours.", o: ["Only 1", "Only 2", "Both", "Neither"], a: 2 },
+        { q: "Is x > 0? Statement 1: x^2=4. Statement 2: x^3=8.", o: ["Only 1", "Only 2", "Both", "Neither"], a: 1 },
+        { q: "Number of pages in book? Statement 1: Book has 10 chapters. Statement 2: Each chapter has 20 pages.", o: ["Only 1", "Only 2", "Both", "Neither"], a: 1 },
+        { q: "Is x = 3? Statement 1: 2x=6. Statement 2: x+1=4.", o: ["Only 1", "Only 2", "Both", "Neither"], a: 2 },
+        { q: "Area of rectangle? Statement 1: Length=8m. Statement 2: Breadth=5m.", o: ["Only 1", "Only 2", "Both", "Neither"], a: 2 },
+        { q: "Is x odd? Statement 1: x+1 is even. Statement 2: x-1 is even.", o: ["Only 1", "Only 2", "Both", "Neither"], a: 2 },
+        { q: "Value of y? Statement 1: 3y=15. Statement 2: 2y+5=15.", o: ["Only 1", "Only 2", "Both", "Neither"], a: 2 }
+      ],
+
+
+      
+      // ------------------------------------------------
+      // CLOCKS - 27 Unique Questions
+      // ------------------------------------------------
+      "Clocks": [
+        { q: "Angle between hour and minute hands at 6:00?", o: ["90°", "120°", "150°", "180°"], a: 3 },
+        { q: "Time between 2 and 3 when hands together?", o: ["2:10:54", "2:10:55", "2:10:56", "2:10:57"], a: 0 },
+        { q: "How many times hands coincide in 12 hours?", o: ["10", "11", "12", "13"], a: 1 },
+        { q: "Angle between hands at 3:30?", o: ["65°", "75°", "85°", "95°"], a: 1 },
+        { q: "Time between 4 and 5 when hands opposite?", o: ["4:54:32", "4:54:33", "4:54:34", "4:54:35"], a: 0 },
+        { q: "Angle between hands at 9:15?", o: ["172.5°", "175°", "177.5°", "180°"], a: 0 },
+        { q: "Time between 5 and 6 when hands coincide?", o: ["5:27:16", "5:27:17", "5:27:18", "5:27:19"], a: 1 },
+        { q: "How many times hands are opposite in 12 hours?", o: ["10", "11", "12", "13"], a: 1 },
+        { q: "Angle between hands at 4:40?", o: ["100°", "110°", "120°", "130°"], a: 0 },
+        { q: "Time between 3 and 4 when hands are 90° apart?", o: ["3:00", "3:16:21", "3:32:43", "3:49:05"], a: 1 },
+        { q: "Angle between hands at 8:20?", o: ["120°", "130°", "140°", "150°"], a: 1 },
+        { q: "How many times hands form right angle in 12 hours?", o: ["22", "24", "26", "28"], a: 0 },
+        { q: "Angle between hands at 1:45?", o: ["142.5°", "145°", "147.5°", "150°"], a: 0 },
+        { q: "Time between 6 and 7 when hands coincide?", o: ["6:32:43", "6:32:44", "6:32:45", "6:32:46"], a: 2 },
+        { q: "Angle between hands at 10:30?", o: ["135°", "140°", "145°", "150°"], a: 0 },
+        { q: "How many times hands are 120° apart in 12 hours?", o: ["10", "11", "12", "13"], a: 1 },
+        { q: "Angle between hands at 2:45?", o: ["172.5°", "175°", "177.5°", "180°"], a: 0 },
+        { q: "Time between 11 and 12 when hands coincide?", o: ["12:00", "11:59", "11:58", "11:57"], a: 0 },
+        { q: "Angle between hands at 7:15?", o: ["120°", "125°", "127.5°", "130°"], a: 2 },
+        { q: "How many times hands are 180° apart in 12 hours?", o: ["10", "11", "12", "13"], a: 1 },
+        { q: "Angle between hands at 5:50?", o: ["95°", "100°", "105°", "110°"], a: 0 },
+        { q: "Time between 1 and 2 when hands opposite?", o: ["1:38:10", "1:38:11", "1:38:12", "1:38:13"], a: 2 },
+        { q: "Angle between hands at 11:45?", o: ["112.5°", "115°", "117.5°", "120°"], a: 0 },
+        { q: "How many times hands are at 60° in 12 hours?", o: ["22", "24", "26", "28"], a: 0 },
+        { q: "Angle between hands at 2:20?", o: ["50°", "55°", "60°", "65°"], a: 0 },
+        { q: "Time between 8 and 9 when hands coincide?", o: ["8:43:38", "8:43:39", "8:43:40", "8:43:41"], a: 1 },
+        { q: "Angle between hands at 12:30?", o: ["165°", "170°", "175°", "180°"], a: 0 }
+      ],
+
+      
+      // ------------------------------------------------
+      // DATA INTERPRETATION - 27 Unique Questions
+      // ------------------------------------------------
+      "Data Interpretation": [
+        { q: "Bar graph: A=20, B=30, C=40, D=25, E=35. Total sales?", o: ["140", "145", "150", "155"], a: 2 },
+        { q: "Pie chart: A=90°, B=120°, C=60°, D=90°. Central angle of B?", o: ["90°", "120°", "60°", "80°"], a: 1 },
+        { q: "Line graph: 2018=100, 2019=150, 2020=200, 2021=250. Increase from 2019 to 2021?", o: ["100", "150", "200", "250"], a: 0 },
+        { q: "Table: Math=80, Science=75, English=85, History=70. Average score?", o: ["75", "76", "77.5", "78"], a: 2 },
+        { q: "Pie chart: A=25%, B=35%, C=20%, D=20%. Largest sector?", o: ["A", "B", "C", "D"], a: 1 },
+        { q: "Bar graph: Jan=50, Feb=60, Mar=70, Apr=80. Highest sales month?", o: ["Jan", "Feb", "Mar", "Apr"], a: 3 },
+        { q: "Table: Product A=100, B=150, C=200, D=175. Total products?", o: ["600", "625", "650", "675"], a: 1 },
+        { q: "Pie chart: Food=40%, Rent=25%, Transport=15%, Others=20%. Highest expense?", o: ["Food", "Rent", "Transport", "Others"], a: 0 },
+        { q: "Line graph: 2015=120, 2016=140, 2017=160, 2018=180. Increase from 2015 to 2018?", o: ["40", "50", "60", "70"], a: 2 },
+        { q: "Bar graph: A=45, B=55, C=65, D=75. Difference between D and A?", o: ["20", "25", "30", "35"], a: 2 },
+        { q: "Table: Math=75, Science=82, English=78, History=90. Highest score?", o: ["Math", "Science", "English", "History"], a: 3 },
+        { q: "Pie chart: 25%, 35%, 25%, 15%. Which sector is 35%?", o: ["A", "B", "C", "D"], a: 1 },
+        { q: "Bar graph: 2010=80, 2011=90, 2012=100, 2013=110. Average sales?", o: ["90", "95", "100", "105"], a: 1 },
+        { q: "Table: Product X=200, Y=250, Z=180, W=220. Total products?", o: ["800", "850", "900", "950"], a: 1 },
+        { q: "Pie chart: Food=30%, Clothing=20%, Rent=25%, Others=25%. Largest and smallest?", o: ["Food and Clothing", "Food and Others", "Rent and Clothing", "All equal"], a: 0 },
+        { q: "Line graph: 2016=130, 2017=150, 2018=170, 2019=190. Increase from 2016 to 2019?", o: ["40", "50", "60", "70"], a: 2 },
+        { q: "Bar graph: A=35, B=45, C=55, D=65. Total of all bars?", o: ["180", "190", "200", "210"], a: 2 },
+        { q: "Table: Product P=300, Q=250, R=350, S=280. Which product sold most?", o: ["P", "Q", "R", "S"], a: 2 },
+        { q: "Pie chart: 20%, 30%, 25%, 25%. Which sector is 30%?", o: ["A", "B", "C", "D"], a: 1 },
+        { q: "Bar graph: A=40, B=60, C=80, D=100. Difference between D and B?", o: ["20", "30", "40", "50"], a: 2 },
+        { q: "Table: Math=65, Science=72, English=68, History=80. Average score?", o: ["69", "70", "71.25", "72"], a: 2 },
+        { q: "Pie chart: A=40%, B=30%, C=20%, D=10%. Which sector is 40%?", o: ["A", "B", "C", "D"], a: 0 },
+        { q: "Bar graph: 2010=70, 2011=80, 2012=90, 2013=100. Total sales?", o: ["310", "320", "330", "340"], a: 2 },
+        { q: "Table: Product A=120, B=110, C=130, D=140. Highest product?", o: ["A", "B", "C", "D"], a: 3 },
+        { q: "Pie chart: Food=35%, Rent=20%, Transport=25%, Others=20%. Food and Others total?", o: ["45%", "50%", "55%", "60%"], a: 2 },
+        { q: "Line graph: 2017=140, 2018=160, 2019=180, 2020=200. Increase from 2017 to 2020?", o: ["40", "50", "60", "70"], a: 2 },
+        { q: "Bar graph: A=55, B=65, C=75, D=85. Average of all bars?", o: ["60", "65", "70", "75"], a: 2 }
+      ],
+
+      // ------------------------------------------------
+      // PARTNERSHIP - 27 Unique Questions
+      // ------------------------------------------------
+      "Partnership": [
+        { q: "A and B invest $5000 and $7000. Profit $6000. A gets?", o: ["$2000", "$2250", "$2500", "$2750"], a: 2 },
+        { q: "X invests $8000 for 6 months, Y $6000 for 8 months. Profit $8000. X's share?", o: ["$4000", "$4500", "$5000", "$5500"], a: 0 },
+        { q: "Three partners invest 2:3:5. Profit $20000. Smallest share?", o: ["$3000", "$4000", "$5000", "$6000"], a: 1 },
+        { q: "A invests $4000 for 8 months, B $6000 for 4 months. Profit $2800. B's share?", o: ["$1000", "$1200", "$1400", "$1600"], a: 1 },
+        { q: "A's capital $10000 for 12 months, B's $8000 for 10 months. Profit $8800. A's share?", o: ["$5000", "$5500", "$6000", "$6500"], a: 2 },
+        { q: "A and B invest $3000 and $5000. Profit $4000. A's share?", o: ["$1400", "$1500", "$1600", "$1700"], a: 1 },
+        { q: "X invests $6000 for 4 months, Y $8000 for 6 months. Profit $10000. X's share?", o: ["$3500", "$4000", "$4500", "$5000"], a: 2 },
+        { q: "Three partners invest 1:2:3. Profit $18000. Largest share?", o: ["$6000", "$7000", "$8000", "$9000"], a: 2 },
+        { q: "A invests $5000 for 6 months, B $7000 for 4 months. Profit $3600. B's share?", o: ["$1500", "$1600", "$1700", "$1800"], a: 0 },
+        { q: "A's capital $12000 for 8 months, B's $9000 for 10 months. Profit $10000. A's share?", o: ["$6000", "$6500", "$7000", "$7500"], a: 1 },
+        { q: "A and B invest $4000 and $6000. Profit $5000. B's share?", o: ["$2500", "$2800", "$3000", "$3200"], a: 2 },
+        { q: "X invests $5000 for 8 months, Y $7000 for 6 months. Profit $12000. X's share?", o: ["$5000", "$5500", "$6000", "$6500"], a: 1 },
+        { q: "Three partners invest 3:4:5. Profit $24000. Middle share?", o: ["$5000", "$6000", "$7000", "$8000"], a: 2 },
+        { q: "A invests $6000 for 10 months, B $8000 for 8 months. Profit $4500. B's share?", o: ["$2000", "$2100", "$2200", "$2400"], a: 2 },
+        { q: "A's capital $8000 for 12 months, B's $12000 for 6 months. Profit $7200. A's share?", o: ["$4000", "$4200", "$4500", "$4800"], a: 0 },
+        { q: "A and B invest $7000 and $9000. Profit $8000. A's share?", o: ["$3200", "$3400", "$3500", "$3600"], a: 2 },
+        { q: "X invests $8000 for 5 months, Y $6000 for 8 months. Profit $14000. X's share?", o: ["$6000", "$6500", "$7000", "$7500"], a: 1 },
+        { q: "Three partners invest 2:3:4. Profit $27000. Smallest share?", o: ["$5000", "$6000", "$7000", "$8000"], a: 1 },
+        { q: "A invests $9000 for 8 months, B $12000 for 6 months. Profit $5500. B's share?", o: ["$2800", "$2900", "$3000", "$3100"], a: 2 },
+        { q: "A's capital $15000 for 10 months, B's $10000 for 12 months. Profit $12000. A's share?", o: ["$6000", "$6500", "$7000", "$7500"], a: 2 },
+        { q: "A and B invest $8000 and $10000. Profit $9000. B's share?", o: ["$4500", "$4800", "$5000", "$5200"], a: 2 },
+        { q: "X invests $10000 for 6 months, Y $8000 for 9 months. Profit $16000. X's share?", o: ["$7000", "$7500", "$8000", "$8500"], a: 1 },
+        { q: "Three partners invest 1:2:4. Profit $21000. Largest share?", o: ["$6000", "$8000", "$10000", "$12000"], a: 2 },
+        { q: "A invests $12000 for 9 months, B $15000 for 6 months. Profit $6800. B's share?", o: ["$3400", "$3600", "$3800", "$4000"], a: 2 },
+        { q: "A's capital $18000 for 8 months, B's $12000 for 10 months. Profit $14000. A's share?", o: ["$7000", "$7500", "$8000", "$8500"], a: 2 },
+        { q: "A and B invest $9000 and $11000. Profit $10000. A's share?", o: ["$4000", "$4200", "$4500", "$4800"], a: 2 },
+        { q: "X invests $12000 for 5 months, Y $10000 for 7 months. Profit $18000. X's share?", o: ["$8000", "$8500", "$9000", "$9500"], a: 2 }
+      ]
+    };
+
+    // ============================================================
+    // DOM REFS AND FUNCTIONS
+    // ============================================================
+    const grid = document.getElementById('topicGrid');
+    const searchInput = document.getElementById('searchInput');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const topicCountSpan = document.getElementById('topicCount');
+    const importantContainer = document.getElementById('importantTags');
+    const modal = document.getElementById('topicModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalClose = document.getElementById('modalClose');
+    const currentQNum = document.getElementById('currentQNum');
+    const totalQNum = document.getElementById('totalQNum');
+    const answeredCount = document.getElementById('answeredCount');
+    const qNumber = document.getElementById('qNumber');
+    const qText = document.getElementById('qText');
+    const optionsGrid = document.getElementById('optionsGrid');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const progressDots = document.getElementById('progressDots');
+
+    const resultModal = document.getElementById('resultModal');
+    const resultIcon = document.getElementById('resultIcon');
+    const resultTitle = document.getElementById('resultTitle');
+    const scoreCorrect = document.getElementById('scoreCorrect');
+    const scoreTotal = document.getElementById('scoreTotal');
+    const correctCount = document.getElementById('correctCount');
+    const wrongCount = document.getElementById('wrongCount');
+    const resultCloseBtn = document.getElementById('resultCloseBtn');
+
+    let currentTopic = '';
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = {};
+
+    function qBadge() {
+      return `<span class="qty-badge"><i class="fas fa-question-circle"></i> 25+ Q</span>`;
+    }
+
+    function getQuestions(topicName) {
+      if (questionBank[topicName]) {
+        return questionBank[topicName];
+      }
+      let questions = [];
+      for (let i = 0; i < 25; i++) {
+        questions.push({
+          q: `Question ${i+1}: Test your knowledge on "${topicName}"`,
+          o: ["Option A", "Option B", "Option C", "Option D"],
+          a: i % 4
+        });
+      }
+      return questions;
+    }
+
+    function displayQuestion(index) {
+      const q = currentQuestions[index];
+      if (!q) return;
+
+      qNumber.textContent = `Question ${index + 1}`;
+      qText.textContent = q.q;
+      currentQNum.textContent = index + 1;
+      totalQNum.textContent = currentQuestions.length;
+
+      const labels = ['A', 'B', 'C', 'D'];
+      let optionsHtml = '';
+      q.o.forEach((opt, i) => {
+        const isSelected = userAnswers[index] === i;
+        optionsHtml += `
+          <div class="option-item ${isSelected ? 'selected' : ''}" data-option="${i}">
+            <span class="option-label">${labels[i]}</span>
+            ${opt}
+          </div>
+        `;
+      });
+      optionsGrid.innerHTML = optionsHtml;
+
+      document.querySelectorAll('.option-item').forEach(el => {
+        el.addEventListener('click', function() {
+          const optionIndex = parseInt(this.getAttribute('data-option'));
+          selectOption(index, optionIndex);
+        });
+      });
+
+      prevBtn.disabled = index === 0;
+      nextBtn.textContent = index === currentQuestions.length - 1 ? 'Finish' : 'Next';
+      nextBtn.innerHTML = index === currentQuestions.length - 1 ? 
+        '<i class="fas fa-check"></i> Finish' : 
+        'Next <i class="fas fa-chevron-right"></i>';
+
+      updateProgressDots();
+      const answered = Object.keys(userAnswers).length;
+      answeredCount.textContent = answered;
+    }
+
+    function selectOption(qIndex, optionIndex) {
+      userAnswers[qIndex] = optionIndex;
+      document.querySelectorAll('.option-item').forEach(el => {
+        el.classList.remove('selected');
+        if (parseInt(el.getAttribute('data-option')) === optionIndex) {
+          el.classList.add('selected');
+        }
+      });
+      updateProgressDots();
+      const answered = Object.keys(userAnswers).length;
+      answeredCount.textContent = answered;
+    }
+
+    function updateProgressDots() {
+      let dotsHtml = '';
+      for (let i = 0; i < currentQuestions.length; i++) {
+        let className = 'progress-dot';
+        if (i === currentIndex) className += ' active';
+        if (userAnswers[i] !== undefined) className += ' answered';
+        dotsHtml += `<span class="${className}"></span>`;
+      }
+      progressDots.innerHTML = dotsHtml;
+    }
+
+    function showResults() {
+      let correct = 0;
+      let wrong = 0;
+      const total = currentQuestions.length;
+
+      currentQuestions.forEach((q, index) => {
+        const userAnswer = userAnswers[index];
+        if (userAnswer !== undefined) {
+          if (userAnswer === q.a) {
+            correct++;
+          } else {
+            wrong++;
+          }
+        } else {
+          wrong++;
+        }
+      });
+
+      scoreCorrect.textContent = correct;
+      scoreTotal.textContent = total;
+      correctCount.textContent = correct;
+      wrongCount.textContent = wrong;
+
+      const percentage = (correct / total) * 100;
+      if (percentage >= 60) {
+        resultIcon.className = 'result-icon pass';
+        resultIcon.innerHTML = '<i class="fas fa-trophy"></i>';
+        resultTitle.textContent = '🎉 Excellent Performance!';
+      } else if (percentage >= 40) {
+        resultIcon.className = 'result-icon pass';
+        resultIcon.innerHTML = '<i class="fas fa-thumbs-up"></i>';
+        resultTitle.textContent = '👍 Good Effort! Keep Practicing!';
+      } else {
+        resultIcon.className = 'result-icon fail';
+        resultIcon.innerHTML = '<i class="fas fa-book-open"></i>';
+        resultTitle.textContent = '📚 Keep Learning! Practice More!';
+      }
+
+      modal.classList.remove('active');
+      document.body.style.overflow = 'auto';
+      resultModal.classList.add('active');
+    }
+
+    function openTopic(topicName) {
+      currentTopic = topicName;
+      modalTitle.innerHTML = `<i class="fas fa-book"></i> ${topicName}`;
+      currentQuestions = getQuestions(topicName);
+      currentIndex = 0;
+      userAnswers = {};
+      displayQuestion(0);
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    function renderTopics(filterCategory = 'all', searchTerm = '') {
+      const term = searchTerm.trim().toLowerCase();
+      let filtered = topics;
+
+      if (filterCategory !== 'all') {
+        filtered = filtered.filter(t => t.category === filterCategory);
+      }
+
+      if (term.length > 0) {
+        filtered = filtered.filter(t => t.name.toLowerCase().includes(term));
+      }
+
+      filtered.sort((a, b) => a.name.localeCompare(b.name));
+
+      let html = '';
+      filtered.forEach(t => {
+        const isImportant = importantList.some(imp => imp.toLowerCase() === t.name.toLowerCase());
+        const highlightClass = isImportant ? 'highlight' : '';
+        html += `
+          <div class="topic-card ${highlightClass}" data-category="${t.category}" data-topic="${t.name}">
+            <div class="icon-wrap"><i class="fas ${t.icon}"></i></div>
+            <div class="topic-name">${t.name}</div>
+            ${qBadge()}
+            <button class="open-btn" data-topic="${t.name}">
+              <i class="fas fa-arrow-right"></i> Open
+            </button>
+          </div>
+        `;
+      });
+
+      grid.innerHTML = html;
+      topicCountSpan.textContent = filtered.length;
+
+      document.querySelectorAll('.topic-card').forEach(card => {
+        card.addEventListener('click', function() {
+          const topicName = this.getAttribute('data-topic');
+          if (topicName) openTopic(topicName);
+        });
+      });
+
+      document.querySelectorAll('.open-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const topicName = this.getAttribute('data-topic');
+          if (topicName) openTopic(topicName);
+        });
+      });
+    }
+
+    function renderImportantTags() {
+      let html = '';
+      importantList.forEach(item => {
+        html += `<span class="imp-tag"><i class="fas fa-circle-check"></i> ${item}</span>`;
+      });
+      importantContainer.innerHTML = html;
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        renderTopics(this.dataset.filter, searchInput.value);
+      });
+    });
+
+    let debounceTimer;
+    searchInput.addEventListener('input', function() {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => {
+        const activeFilter = document.querySelector('.filter-btn.active');
+        renderTopics(activeFilter ? activeFilter.dataset.filter : 'all', this.value);
+      }, 200);
+    });
+
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+    });
+
+    prevBtn.addEventListener('click', function() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        displayQuestion(currentIndex);
+      }
+    });
+
+    nextBtn.addEventListener('click', function() {
+      if (currentIndex < currentQuestions.length - 1) {
+        currentIndex++;
+        displayQuestion(currentIndex);
+      } else {
+        showResults();
+      }
+    });
+
+    resultCloseBtn.addEventListener('click', function() {
+      resultModal.classList.remove('active');
+    });
+
+    resultModal.addEventListener('click', function(e) {
+      if (e.target === resultModal) resultModal.classList.remove('active');
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (!modal.classList.contains('active')) return;
+      if (e.key === 'ArrowLeft' && !prevBtn.disabled) prevBtn.click();
+      else if (e.key === 'ArrowRight') nextBtn.click();
+    });
+
+    renderTopics('all', '');
+    renderImportantTags();
+  })();
+</script>
+</body>
+</html>
